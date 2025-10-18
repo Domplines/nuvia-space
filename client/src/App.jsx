@@ -192,7 +192,7 @@ function App() {
             </div>
             <p className="font-semibold text-slate-900 text-sm">Pagar</p>
           </button>
-          <button onClick={() => setCurrentSection('operaciones')} className="p-4 bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl hover:shadow-md transition-all border border-orange-200">
+          <button onClick={() => { setCurrentSection('operaciones'); setShowNewIncident(true); }} className="p-4 bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl hover:shadow-md transition-all border border-orange-200">
             <div className="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center mb-3 mx-auto">
               <Wrench className="w-6 h-6 text-white" />
             </div>
