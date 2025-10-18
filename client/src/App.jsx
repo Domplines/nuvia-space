@@ -180,19 +180,19 @@ function App() {
       <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
         <h3 className="text-lg font-bold text-slate-900 mb-4">Accesos Rápidos</h3>
         <div className="grid grid-cols-3 gap-4">
-          <button onClick={() => setActiveSection('Finanzas')} className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl hover:shadow-md transition-all border border-blue-200">
+          <button onClick={() => setCurrentSection('finanzas')} className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl hover:shadow-md transition-all border border-blue-200">
             <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-3 mx-auto">
               <CreditCard className="w-6 h-6 text-white" />
             </div>
             <p className="font-semibold text-slate-900 text-sm">Pagar</p>
           </button>
-          <button onClick={() => setActiveSection('Operaciones')} className="p-4 bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl hover:shadow-md transition-all border border-orange-200">
+          <button onClick={() => setCurrentSection('operaciones')} className="p-4 bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl hover:shadow-md transition-all border border-orange-200">
             <div className="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center mb-3 mx-auto">
               <Wrench className="w-6 h-6 text-white" />
             </div>
             <p className="font-semibold text-slate-900 text-sm">Reportar</p>
           </button>
-          <button onClick={() => setActiveSection('Gobernanza')} className="p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl hover:shadow-md transition-all border border-purple-200">
+          <button onClick={() => setCurrentSection('gobernanza')} className="p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl hover:shadow-md transition-all border border-purple-200">
             <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mb-3 mx-auto">
               <Calendar className="w-6 h-6 text-white" />
             </div>
