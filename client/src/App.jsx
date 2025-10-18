@@ -598,23 +598,23 @@ function App() {
   // Sección: Operaciones
   const OperacionesSection = () => (
     <div className="space-y-6">
-      {/* Reporte de Incidencias */}
-      <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl p-6 text-white shadow-lg">
-        <div className="flex items-center justify-between">
+      {/* Reporte de Incidencias y Mis Incidencias en la misma fila */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Reporte de Incidencias */}
+        <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between">
           <div>
             <h3 className="text-xl font-bold mb-2">Reportar Incidencia</h3>
             <p className="text-orange-100">Reporta problemas y da seguimiento en tiempo real</p>
           </div>
-          <button onClick={() => setShowNewIncident(true)} className="px-6 py-3 bg-white text-orange-600 rounded-xl font-bold hover:shadow-xl transition-all">
+          <button onClick={() => setShowNewIncident(true)} className="mt-4 px-6 py-3 bg-white text-orange-600 rounded-xl font-bold hover:shadow-xl transition-all w-full">
             + Nueva Incidencia
           </button>
         </div>
-      </div>
 
-      {/* Seguimiento de Incidencias */}
-      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-        <h3 className="text-lg font-bold text-slate-900 mb-4">Mis Incidencias</h3>
-        <div className="space-y-3">
+        {/* Mis Incidencias - Resumen */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col">
+          <h3 className="text-lg font-bold text-slate-900 mb-4">Mis Incidencias</h3>
+          <div className="space-y-3 flex-1">
           <div className="p-4 bg-amber-50 rounded-xl border border-amber-200">
             <div className="flex items-start justify-between mb-3">
               <div className="flex-1">
@@ -641,6 +641,7 @@ function App() {
               <button onClick={() => { setSelectedIncident(incidents[1]); setShowIncidentDetail(true); }} className="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200">Comentar</button>
             </div>
           </div>
+        </div>
         </div>
       </div>
 
