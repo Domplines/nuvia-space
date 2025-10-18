@@ -5,7 +5,7 @@ import {
   CheckCircle, XCircle, Calendar, FileText, BarChart3, PieChart,
   Users, Wrench, Send, Heart, Download, Eye, ChevronRight,
   Mail, Phone, Shield, Car, PawPrint, Edit, LogOut, Menu, X,
-  Building2, Sparkles, Search, Filter, ArrowUpRight, ArrowDownRight, Star
+  Building2, Sparkles, Search, Filter, ArrowUpRight, ArrowDownRight, Star, Paperclip
 } from 'lucide-react'
 import './App.css'
 
@@ -1764,7 +1764,26 @@ function App() {
 
           {/* Input */}
           <div className="p-3 bg-white border-t border-slate-200">
-            <div className="flex gap-2">
+            <div className="flex gap-2 items-center">
+              <input 
+                type="file" 
+                id="chat-file-input"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  if (e.target.files?.length) {
+                    const fileNames = Array.from(e.target.files).map(f => f.name).join(', ')
+                    setChatInput(prev => prev ? prev + ` [Archivos: ${fileNames}]` : `[Archivos: ${fileNames}]`)
+                  }
+                }}
+              />
+              <button 
+                onClick={() => document.getElementById('chat-file-input')?.click()}
+                className="w-10 h-10 text-slate-600 hover:bg-slate-100 rounded-lg flex items-center justify-center transition-colors"
+                title="Adjuntar archivo"
+              >
+                <Paperclip className="w-5 h-5" />
+              </button>
               <input 
                 type="text" 
                 value={chatInput}
