@@ -15,6 +15,8 @@ function App() {
   const [showNotifications, setShowNotifications] = useState(false)
   const [showFinancialReports, setShowFinancialReports] = useState(false)
   const [showAssistant, setShowAssistant] = useState(false)
+  const [showReceipt, setShowReceipt] = useState(false)
+  const [selectedReceipt, setSelectedReceipt] = useState(null)
   const [chatMessages, setChatMessages] = useState([
     { id: 1, sender: 'assistant', text: '¡Hola! Soy NUVIA, tu asistente de IA. ¿En qué puedo ayudarte hoy?', time: 'Ahora' }
   ])
@@ -532,21 +534,21 @@ function App() {
                 <td className="py-3 px-4 text-sm font-semibold text-slate-900">RD$ 8,450</td>
                 <td className="py-3 px-4 text-sm text-slate-600">Tarjeta 4532</td>
                 <td className="py-3 px-4"><span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Completado</span></td>
-                <td className="py-3 px-4"><button className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
+                <td className="py-3 px-4"><button onClick={() => { setSelectedReceipt({ fecha: '15 sep 2024', monto: 8450, metodo: 'Tarjeta 4532', referencia: 'TRX-2024-09-001', unidad: 'Torre Aurora - Apt 11B' }); setShowReceipt(true); }} className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
               </tr>
               <tr className="border-b border-slate-100 hover:bg-slate-50">
                 <td className="py-3 px-4 text-sm text-slate-900">15 ago 2024</td>
                 <td className="py-3 px-4 text-sm font-semibold text-slate-900">RD$ 8,450</td>
                 <td className="py-3 px-4 text-sm text-slate-600">Transferencia</td>
                 <td className="py-3 px-4"><span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Completado</span></td>
-                <td className="py-3 px-4"><button className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
+                <td className="py-3 px-4"><button onClick={() => { setSelectedReceipt({ fecha: '15 ago 2024', monto: 8450, metodo: 'Transferencia Bancaria', referencia: 'TRX-2024-08-001', unidad: 'Torre Aurora - Apt 11B' }); setShowReceipt(true); }} className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
               </tr>
               <tr className="hover:bg-slate-50">
                 <td className="py-3 px-4 text-sm text-slate-900">15 jul 2024</td>
                 <td className="py-3 px-4 text-sm font-semibold text-slate-900">RD$ 8,450</td>
                 <td className="py-3 px-4 text-sm text-slate-600">Tarjeta 4532</td>
                 <td className="py-3 px-4"><span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Completado</span></td>
-                <td className="py-3 px-4"><button className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
+                <td className="py-3 px-4"><button onClick={() => { setSelectedReceipt({ fecha: '15 jul 2024', monto: 8450, metodo: 'Tarjeta 4532', referencia: 'TRX-2024-07-001', unidad: 'Torre Aurora - Apt 11B' }); setShowReceipt(true); }} className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
               </tr>
             </tbody>
           </table>
@@ -1742,6 +1744,173 @@ function App() {
                 className="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-600 rounded-lg flex items-center justify-center hover:shadow-lg transition-all"
               >
                 <Send className="w-4 h-4 text-white" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Recibo */}
+      {showReceipt && selectedReceipt && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl">
+            {/* Header del Recibo */}
+            <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-6 rounded-t-2xl text-white flex items-center justify-between">
+              <div>
+                <h2 className="text-2xl font-bold">Recibo de Pago</h2>
+                <p className="text-blue-100 mt-1">Referencia: {selectedReceipt.referencia}</p>
+              </div>
+              <button 
+                onClick={() => setShowReceipt(false)}
+                className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Contenido del Recibo */}
+            <div id="receipt-content" className="p-8 space-y-6">
+              {/* Logo y Info del Condominio */}
+              <div className="flex items-start justify-between pb-6 border-b border-slate-200">
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-2xl">
+                      🏢
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900">NUVIA</h3>
+                      <p className="text-sm text-slate-600">Gestión Inteligente</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-600">Condominio Torre Aurora</p>
+                  <p className="text-sm text-slate-600">RNC: 123-45678-9</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm font-semibold text-slate-900">Fecha de Pago</p>
+                  <p className="text-lg font-bold text-blue-600">{selectedReceipt.fecha}</p>
+                  <div className="mt-2 inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">
+                    ✓ PAGADO
+                  </div>
+                </div>
+              </div>
+
+              {/* Información del Cliente */}
+              <div className="grid grid-cols-2 gap-6">
+                <div>
+                  <p className="text-sm font-semibold text-slate-600 mb-1">Propietario</p>
+                  <p className="text-base font-bold text-slate-900">Iván Rodríguez</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-600 mb-1">Unidad</p>
+                  <p className="text-base font-bold text-slate-900">{selectedReceipt.unidad}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-600 mb-1">Método de Pago</p>
+                  <p className="text-base font-bold text-slate-900">{selectedReceipt.metodo}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-600 mb-1">Referencia</p>
+                  <p className="text-base font-bold text-slate-900">{selectedReceipt.referencia}</p>
+                </div>
+              </div>
+
+              {/* Detalle de Conceptos */}
+              <div className="border border-slate-200 rounded-xl overflow-hidden">
+                <div className="bg-slate-50 px-4 py-3 border-b border-slate-200">
+                  <h4 className="font-bold text-slate-900">Detalle de Conceptos</h4>
+                </div>
+                <div className="divide-y divide-slate-200">
+                  <div className="flex items-center justify-between px-4 py-3">
+                    <span className="text-sm text-slate-700">Cuota de Mantenimiento</span>
+                    <span className="text-sm font-semibold text-slate-900">RD$ 7,500.00</span>
+                  </div>
+                  <div className="flex items-center justify-between px-4 py-3">
+                    <span className="text-sm text-slate-700">Agua</span>
+                    <span className="text-sm font-semibold text-slate-900">RD$ 650.00</span>
+                  </div>
+                  <div className="flex items-center justify-between px-4 py-3">
+                    <span className="text-sm text-slate-700">Seguridad</span>
+                    <span className="text-sm font-semibold text-slate-900">RD$ 300.00</span>
+                  </div>
+                  <div className="flex items-center justify-between px-4 py-4 bg-blue-50">
+                    <span className="text-base font-bold text-slate-900">TOTAL PAGADO</span>
+                    <span className="text-xl font-bold text-blue-600">RD$ {selectedReceipt.monto.toLocaleString()}.00</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Nota */}
+              <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                <p className="text-xs text-slate-600">
+                  <strong>Nota:</strong> Este recibo es un comprobante oficial de pago. Consérvelo para sus registros. 
+                  Para cualquier consulta, comuníquese con la administración.
+                </p>
+              </div>
+            </div>
+
+            {/* Footer con Botones */}
+            <div className="p-6 border-t border-slate-200 flex items-center justify-end gap-3">
+              <button 
+                onClick={() => setShowReceipt(false)}
+                className="px-6 py-3 bg-slate-100 text-slate-700 rounded-xl font-semibold hover:bg-slate-200 transition-colors"
+              >
+                Cerrar
+              </button>
+              <button 
+                onClick={() => {
+                  // Simulación de descarga de PDF
+                  const receiptData = `
+===========================================
+           RECIBO DE PAGO - NUVIA
+===========================================
+
+Condominio: Torre Aurora
+RNC: 123-45678-9
+
+Fecha de Pago: ${selectedReceipt.fecha}
+Referencia: ${selectedReceipt.referencia}
+Estado: PAGADO
+
+-------------------------------------------
+PROPIETARIO
+-------------------------------------------
+Nombre: Iván Rodríguez
+Unidad: ${selectedReceipt.unidad}
+
+-------------------------------------------
+DETALLE DE PAGO
+-------------------------------------------
+Cuota de Mantenimiento    RD$ 7,500.00
+Agua                      RD$   650.00
+Seguridad                 RD$   300.00
+                         ---------------
+TOTAL PAGADO             RD$ ${selectedReceipt.monto.toLocaleString()}.00
+
+-------------------------------------------
+MÉTODO DE PAGO
+-------------------------------------------
+${selectedReceipt.metodo}
+
+===========================================
+Este es un comprobante oficial de pago.
+Consérvelo para sus registros.
+===========================================
+                  `.trim();
+                  
+                  const blob = new Blob([receiptData], { type: 'text/plain' });
+                  const url = window.URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `Recibo-${selectedReceipt.referencia}.txt`;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  window.URL.revokeObjectURL(url);
+                }}
+                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg transition-all flex items-center gap-2"
+              >
+                <Download className="w-5 h-5" />
+                Descargar PDF
               </button>
             </div>
           </div>
