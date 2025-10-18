@@ -717,6 +717,18 @@ function App() {
   // Sección: Gobernanza
   const GobernanzaSection = () => (
     <div className="space-y-6">
+      {/* Registro Histórico */}
+      <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 border border-blue-200">
+        <div className="flex items-center gap-3 mb-3">
+          <FileText className="w-6 h-6 text-blue-600" />
+          <h3 className="text-lg font-bold text-slate-900">Registro Histórico</h3>
+        </div>
+        <p className="text-slate-600 mb-4">Accede al historial completo de decisiones, actas y documentos oficiales del condominio.</p>
+        <button onClick={() => setShowAssemblyHistory(true)} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors">
+          Ver Historial Completo
+        </button>
+      </div>
+
       {/* Votaciones Virtuales */}
       <div className="bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
         <div className="flex items-center justify-between">
@@ -843,17 +855,6 @@ function App() {
         </div>
       </div>
 
-      {/* Registro Histórico */}
-      <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 border border-blue-200">
-        <div className="flex items-center gap-3 mb-3">
-          <FileText className="w-6 h-6 text-blue-600" />
-          <h3 className="text-lg font-bold text-slate-900">Registro Histórico</h3>
-        </div>
-        <p className="text-slate-600 mb-4">Accede al historial completo de decisiones, actas y documentos oficiales del condominio.</p>
-        <button onClick={() => setShowAssemblyHistory(true)} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors">
-          Ver Historial Completo
-        </button>
-      </div>
     </div>
   )
 
@@ -1729,7 +1730,7 @@ function App() {
               <div key={msg.id} className={`flex gap-2 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                 {msg.sender === 'assistant' && (
                   <div className="w-7 h-7 bg-gradient-to-br from-purple-400 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0 text-xs">
-                    🤖
+                    ⭐
                   </div>
                 )}
                 <div className={`max-w-[75%] ${msg.sender === 'user' ? 'bg-blue-600 text-white rounded-2xl rounded-tr-sm' : 'bg-white text-slate-900 rounded-2xl rounded-tl-sm shadow-sm'} p-3`}>
