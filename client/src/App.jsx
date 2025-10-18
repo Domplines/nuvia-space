@@ -472,7 +472,7 @@ function App() {
             <label className="block text-sm font-semibold text-slate-700 mb-2">Monto a Pagar</label>
             <div className="relative">
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">RD$</span>
-              <input type="text" value="8,450" className="w-full pl-14 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-lg" />
+              <input type="text" value="8,450" readOnly className="w-full pl-14 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-lg bg-slate-50" />
             </div>
             <div className="mt-4 space-y-2">
               <div className="flex justify-between text-sm">
