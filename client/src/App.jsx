@@ -1752,13 +1752,13 @@ function App() {
 
       {/* Modal de Recibo */}
       {showReceipt && selectedReceipt && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl">
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4">
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             {/* Header del Recibo */}
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-6 rounded-t-2xl text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-4 sm:p-6 rounded-t-xl sm:rounded-t-2xl text-white flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold">Recibo de Pago</h2>
-                <p className="text-blue-100 mt-1">Referencia: {selectedReceipt.referencia}</p>
+                <h2 className="text-lg sm:text-2xl font-bold">Recibo de Pago</h2>
+                <p className="text-blue-100 mt-1 text-xs sm:text-sm">Referencia: {selectedReceipt.referencia}</p>
               </div>
               <button 
                 onClick={() => setShowReceipt(false)}
@@ -1769,79 +1769,79 @@ function App() {
             </div>
 
             {/* Contenido del Recibo */}
-            <div id="receipt-content" className="p-8 space-y-6">
+            <div id="receipt-content" className="p-4 sm:p-6 space-y-4 sm:space-y-6">
               {/* Logo y Info del Condominio */}
-              <div className="flex items-start justify-between pb-6 border-b border-slate-200">
+              <div className="flex flex-col sm:flex-row items-start justify-between gap-4 pb-4 sm:pb-6 border-b border-slate-200">
                 <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-2xl">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-600 rounded-lg sm:rounded-xl flex items-center justify-center text-xl sm:text-2xl">
                       🏢
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-slate-900">NUVIA</h3>
-                      <p className="text-sm text-slate-600">Gestión Inteligente</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900">NUVIA</h3>
+                      <p className="text-xs sm:text-sm text-slate-600">Gestión Inteligente</p>
                     </div>
                   </div>
-                  <p className="text-sm text-slate-600">Condominio Torre Aurora</p>
-                  <p className="text-sm text-slate-600">RNC: 123-45678-9</p>
+                  <p className="text-xs sm:text-sm text-slate-600">Condominio Torre Aurora</p>
+                  <p className="text-xs sm:text-sm text-slate-600">RNC: 123-45678-9</p>
                 </div>
-                <div className="text-right">
-                  <p className="text-sm font-semibold text-slate-900">Fecha de Pago</p>
-                  <p className="text-lg font-bold text-blue-600">{selectedReceipt.fecha}</p>
-                  <div className="mt-2 inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">
+                <div className="text-left sm:text-right">
+                  <p className="text-xs sm:text-sm font-semibold text-slate-900">Fecha de Pago</p>
+                  <p className="text-base sm:text-lg font-bold text-blue-600">{selectedReceipt.fecha}</p>
+                  <div className="mt-2 inline-block px-2 sm:px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">
                     ✓ PAGADO
                   </div>
                 </div>
               </div>
 
               {/* Información del Cliente */}
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
                 <div>
-                  <p className="text-sm font-semibold text-slate-600 mb-1">Propietario</p>
-                  <p className="text-base font-bold text-slate-900">Iván Rodríguez</p>
+                  <p className="text-xs sm:text-sm font-semibold text-slate-600 mb-1">Propietario</p>
+                  <p className="text-sm sm:text-base font-bold text-slate-900">Iván Rodríguez</p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-slate-600 mb-1">Unidad</p>
-                  <p className="text-base font-bold text-slate-900">{selectedReceipt.unidad}</p>
+                  <p className="text-xs sm:text-sm font-semibold text-slate-600 mb-1">Unidad</p>
+                  <p className="text-sm sm:text-base font-bold text-slate-900">{selectedReceipt.unidad}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-slate-600 mb-1">Método de Pago</p>
-                  <p className="text-base font-bold text-slate-900">{selectedReceipt.metodo}</p>
+                  <p className="text-xs sm:text-sm font-semibold text-slate-600 mb-1">Método de Pago</p>
+                  <p className="text-sm sm:text-base font-bold text-slate-900">{selectedReceipt.metodo}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-slate-600 mb-1">Referencia</p>
-                  <p className="text-base font-bold text-slate-900">{selectedReceipt.referencia}</p>
+                  <p className="text-xs sm:text-sm font-semibold text-slate-600 mb-1">Referencia</p>
+                  <p className="text-sm sm:text-base font-bold text-slate-900">{selectedReceipt.referencia}</p>
                 </div>
               </div>
 
               {/* Detalle de Conceptos */}
-              <div className="border border-slate-200 rounded-xl overflow-hidden">
-                <div className="bg-slate-50 px-4 py-3 border-b border-slate-200">
-                  <h4 className="font-bold text-slate-900">Detalle de Conceptos</h4>
+              <div className="border border-slate-200 rounded-lg sm:rounded-xl overflow-hidden">
+                <div className="bg-slate-50 px-3 sm:px-4 py-2 sm:py-3 border-b border-slate-200">
+                  <h4 className="text-sm sm:text-base font-bold text-slate-900">Detalle de Conceptos</h4>
                 </div>
                 <div className="divide-y divide-slate-200">
-                  <div className="flex items-center justify-between px-4 py-3">
-                    <span className="text-sm text-slate-700">Cuota de Mantenimiento</span>
-                    <span className="text-sm font-semibold text-slate-900">RD$ 7,500.00</span>
+                  <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-3">
+                    <span className="text-xs sm:text-sm text-slate-700">Cuota de Mantenimiento</span>
+                    <span className="text-xs sm:text-sm font-semibold text-slate-900">RD$ 7,500.00</span>
                   </div>
-                  <div className="flex items-center justify-between px-4 py-3">
-                    <span className="text-sm text-slate-700">Agua</span>
-                    <span className="text-sm font-semibold text-slate-900">RD$ 650.00</span>
+                  <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-3">
+                    <span className="text-xs sm:text-sm text-slate-700">Agua</span>
+                    <span className="text-xs sm:text-sm font-semibold text-slate-900">RD$ 650.00</span>
                   </div>
-                  <div className="flex items-center justify-between px-4 py-3">
-                    <span className="text-sm text-slate-700">Seguridad</span>
-                    <span className="text-sm font-semibold text-slate-900">RD$ 300.00</span>
+                  <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-3">
+                    <span className="text-xs sm:text-sm text-slate-700">Seguridad</span>
+                    <span className="text-xs sm:text-sm font-semibold text-slate-900">RD$ 300.00</span>
                   </div>
-                  <div className="flex items-center justify-between px-4 py-4 bg-blue-50">
-                    <span className="text-base font-bold text-slate-900">TOTAL PAGADO</span>
-                    <span className="text-xl font-bold text-blue-600">RD$ {selectedReceipt.monto.toLocaleString()}.00</span>
+                  <div className="flex items-center justify-between px-3 sm:px-4 py-3 sm:py-4 bg-blue-50">
+                    <span className="text-sm sm:text-base font-bold text-slate-900">TOTAL PAGADO</span>
+                    <span className="text-base sm:text-xl font-bold text-blue-600">RD$ {selectedReceipt.monto.toLocaleString()}.00</span>
                   </div>
                 </div>
               </div>
 
               {/* Nota */}
-              <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
-                <p className="text-xs text-slate-600">
+              <div className="bg-slate-50 rounded-lg p-3 sm:p-4 border border-slate-200">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   <strong>Nota:</strong> Este recibo es un comprobante oficial de pago. Consérvelo para sus registros. 
                   Para cualquier consulta, comuníquese con la administración.
                 </p>
@@ -1849,10 +1849,10 @@ function App() {
             </div>
 
             {/* Footer con Botones */}
-            <div className="p-6 border-t border-slate-200 flex items-center justify-end gap-3">
+            <div className="p-4 sm:p-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-end gap-2 sm:gap-3">
               <button 
                 onClick={() => setShowReceipt(false)}
-                className="px-6 py-3 bg-slate-100 text-slate-700 rounded-xl font-semibold hover:bg-slate-200 transition-colors"
+                className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 bg-slate-100 text-slate-700 rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold hover:bg-slate-200 transition-colors"
               >
                 Cerrar
               </button>
@@ -1907,7 +1907,7 @@ Consérvelo para sus registros.
                   document.body.removeChild(a);
                   window.URL.revokeObjectURL(url);
                 }}
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg transition-all flex items-center gap-2"
+                className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold hover:shadow-lg transition-all flex items-center justify-center gap-2"
               >
                 <Download className="w-5 h-5" />
                 Descargar PDF
