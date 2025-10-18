@@ -30,6 +30,12 @@ function App() {
     { id: 1, sender: 'assistant', text: '¡Hola! Soy NUVIA, tu asistente de IA. ¿En qué puedo ayudarte hoy?', time: 'Ahora' }
   ])
   const [chatInput, setChatInput] = useState('')
+  const [showNewIncident, setShowNewIncident] = useState(false)
+  const [newIncident, setNewIncident] = useState({ tipo: '', descripcion: '', ubicacion: '', urgencia: 'Media', fotos: [] })
+  const [incidents, setIncidents] = useState([
+    { id: 1, titulo: 'Ruido excesivo vecino 12A', tipo: 'Ruido', descripcion: 'Ruido nocturno recurrente', ubicacion: 'Torre A - Apt 12A', estado: 'En proceso', urgencia: 'Alta', fecha: '12 oct', asignado: 'Seguridad' },
+    { id: 2, titulo: 'Fuga de agua en estacionamiento', tipo: 'Mantenimiento', descripcion: 'Fuga en nivel B2', ubicacion: 'Estacionamiento B2', estado: 'Abierta', urgencia: 'Alta', fecha: '14 oct', asignado: 'Mantenimiento' }
+  ])
 
   const user = {
     name: "Iván Rodríguez",
@@ -578,7 +584,7 @@ function App() {
             <h3 className="text-xl font-bold mb-2">Reportar Incidencia</h3>
             <p className="text-orange-100">Reporta problemas y da seguimiento en tiempo real</p>
           </div>
-          <button className="px-6 py-3 bg-white text-orange-600 rounded-xl font-bold hover:shadow-xl transition-all">
+          <button onClick={() => setShowNewIncident(true)} className="px-6 py-3 bg-white text-orange-600 rounded-xl font-bold hover:shadow-xl transition-all">
             + Nueva Incidencia
           </button>
         </div>
@@ -2034,6 +2040,79 @@ Consérvelo para sus registros.
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Nueva Incidencia */}
+      {showNewIncident && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4">
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-2xl h-[90vh] flex flex-col">
+            {/* Header */}
+            <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-3 sm:p-4 rounded-t-xl sm:rounded-t-2xl text-white flex items-center justify-between flex-shrink-0">
+              <div>
+                <h2 className="text-base sm:text-xl font-bold">Reportar Nueva Incidencia</h2>
+                <p className="text-orange-100 text-xs hidden sm:block">Describe el problema para que nuestro equipo pueda ayudarte</p>
+              </div>
+              <button onClick={() => setShowNewIncident(false)} className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors">
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Contenido */}
+            <div className="p-3 sm:p-4 overflow-y-auto flex-1 space-y-3">
+              {/* Tipo de Incidencia */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Tipo de Incidencia *</label>
+                <select value={newIncident.tipo} onChange={(e) => setNewIncident({...newIncident, tipo: e.target.value})} className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                  <option value="">Selecciona un tipo...</option>
+                  <option value="Ruido">Ruido</option>
+                  <option value="Mantenimiento">Mantenimiento</option>
+                  <option value="Limpieza">Limpieza</option>
+                  <option value="Seguridad">Seguridad</option>
+                  <option value="Estacionamiento">Estacionamiento</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+
+              {/* Ubicación */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Ubicación *</label>
+                <input type="text" value={newIncident.ubicacion} onChange={(e) => setNewIncident({...newIncident, ubicacion: e.target.value})} placeholder="Ej: Torre A - Apt 12A" className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              </div>
+
+              {/* Descripción */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Descripción *</label>
+                <textarea value={newIncident.descripcion} onChange={(e) => setNewIncident({...newIncident, descripcion: e.target.value})} placeholder="Describe el problema con detalle..." className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none" rows="3" />
+              </div>
+
+              {/* Urgencia */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Nivel de Urgencia</label>
+                <div className="flex gap-2">
+                  {['Baja', 'Media', 'Alta'].map(level => (
+                    <button key={level} onClick={() => setNewIncident({...newIncident, urgencia: level})} className={`flex-1 px-3 py-2 text-xs font-semibold rounded-lg transition-all ${newIncident.urgencia === level ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
+                      {level}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Fotos */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Adjuntar Fotos</label>
+                <div className="border-2 border-dashed border-slate-300 rounded-lg p-3 text-center hover:border-orange-500 transition-colors cursor-pointer">
+                  <p className="text-xs text-slate-600">Haz clic para cargar fotos o arrastra archivos aquí</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="border-t border-slate-200 p-3 sm:p-4 flex gap-2 flex-shrink-0">
+              <button onClick={() => setShowNewIncident(false)} className="flex-1 px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200 transition-colors">Cancelar</button>
+              <button onClick={() => { if (newIncident.tipo && newIncident.ubicacion && newIncident.descripcion) { setIncidents([...incidents, { id: incidents.length + 1, titulo: `${newIncident.tipo} en ${newIncident.ubicacion}`, ...newIncident, estado: 'Abierta', fecha: new Date().toLocaleDateString('es-ES', {day: 'numeric', month: 'short'}), asignado: 'Pendiente' }]); setNewIncident({ tipo: '', descripcion: '', ubicacion: '', urgencia: 'Media', fotos: [] }); setShowNewIncident(false); } }} className="flex-1 px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg text-sm font-semibold hover:shadow-lg transition-all">Reportar</button>
             </div>
           </div>
         </div>
