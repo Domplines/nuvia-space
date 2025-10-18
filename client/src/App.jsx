@@ -37,6 +37,24 @@ function App() {
     { id: 2, titulo: 'Fuga de agua en estacionamiento', tipo: 'Mantenimiento', descripcion: 'Fuga en nivel B2', ubicacion: 'Estacionamiento B2', estado: 'Abierta', urgencia: 'Alta', fecha: '14 oct', asignado: 'Mantenimiento' }
   ])
 
+  const [showAssemblyHistory, setShowAssemblyHistory] = useState(false)
+  const [assemblyTab, setAssemblyTab] = useState('asambleas')
+  const [selectedAssembly, setSelectedAssembly] = useState(null)
+  const assemblies = [
+    { id: 52, numero: 52, fecha: '15 oct 2024', tipo: 'Ordinaria', presidente: 'Juan Garcia', asistentes: 52, quorum: 54, estado: 'Completada', resumen: 'Se trataron temas de mantenimiento y financieros', decisiones: [
+      { titulo: 'Aumento cuota 5%', votos: { favor: 45, contra: 5, abstencion: 2 }, implementacion: '1 nov 2024', estado: 'En proceso' },
+      { titulo: 'Renovar contrato de limpieza', votos: { favor: 50, contra: 0, abstencion: 2 }, implementacion: '20 oct 2024', estado: 'Completado' },
+      { titulo: 'Instalar camaras de seguridad', votos: { favor: 48, contra: 3, abstencion: 1 }, implementacion: '30 oct 2024', estado: 'Completado' }
+    ] },
+    { id: 51, numero: 51, fecha: '1 oct 2024', tipo: 'Extraordinaria', presidente: 'Maria Lopez', asistentes: 48, quorum: 54, estado: 'Completada', resumen: 'Asamblea extraordinaria para reparaciones urgentes', decisiones: [
+      { titulo: 'Reparacion de ascensor', votos: { favor: 52, contra: 0, abstencion: 0 }, implementacion: '5 oct 2024', estado: 'Completado' },
+      { titulo: 'Cambio horario areas comunes', votos: { favor: 40, contra: 10, abstencion: 2 }, implementacion: '15 oct 2024', estado: 'En proceso' }
+    ] },
+    { id: 50, numero: 50, fecha: '15 sep 2024', tipo: 'Ordinaria', presidente: 'Juan Garcia', asistentes: 50, quorum: 54, estado: 'Completada', resumen: 'Revision de presupuesto trimestral', decisiones: [
+      { titulo: 'Aprobacion presupuesto Q3', votos: { favor: 48, contra: 2, abstencion: 2 }, implementacion: '1 sep 2024', estado: 'Completado' }
+    ] }
+  ]
+
   const user = {
     name: "Iván Rodríguez",
     role: "Propietario",
@@ -832,7 +850,7 @@ function App() {
           <h3 className="text-lg font-bold text-slate-900">Registro Histórico</h3>
         </div>
         <p className="text-slate-600 mb-4">Accede al historial completo de decisiones, actas y documentos oficiales del condominio.</p>
-        <button className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors">
+        <button onClick={() => setShowAssemblyHistory(true)} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors">
           Ver Historial Completo
         </button>
       </div>
@@ -2113,6 +2131,117 @@ Consérvelo para sus registros.
             <div className="border-t border-slate-200 p-3 sm:p-4 flex gap-2 flex-shrink-0">
               <button onClick={() => setShowNewIncident(false)} className="flex-1 px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200 transition-colors">Cancelar</button>
               <button onClick={() => { if (newIncident.tipo && newIncident.ubicacion && newIncident.descripcion) { setIncidents([...incidents, { id: incidents.length + 1, titulo: `${newIncident.tipo} en ${newIncident.ubicacion}`, ...newIncident, estado: 'Abierta', fecha: new Date().toLocaleDateString('es-ES', {day: 'numeric', month: 'short'}), asignado: 'Pendiente' }]); setNewIncident({ tipo: '', descripcion: '', ubicacion: '', urgencia: 'Media', fotos: [] }); setShowNewIncident(false); } }} className="flex-1 px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg text-sm font-semibold hover:shadow-lg transition-all">Reportar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Historial de Asambleas y Actas */}
+      {showAssemblyHistory && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4">
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-4xl h-[90vh] flex flex-col">
+            {/* Header */}
+            <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-3 sm:p-4 rounded-t-xl sm:rounded-t-2xl text-white flex items-center justify-between flex-shrink-0">
+              <div>
+                <h2 className="text-base sm:text-xl font-bold">Historial de Asambleas y Actas</h2>
+                <p className="text-blue-100 text-xs hidden sm:block">Todas las decisiones, cambios y actas oficiales</p>
+              </div>
+              <button onClick={() => setShowAssemblyHistory(false)} className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors">
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Tabs */}
+            <div className="flex gap-2 p-3 sm:p-4 border-b border-slate-200 flex-shrink-0 bg-slate-50">
+              <button onClick={() => { setAssemblyTab('asambleas'); setSelectedAssembly(null); }} className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all ${assemblyTab === 'asambleas' ? 'bg-blue-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-100'}`}>
+                Asambleas
+              </button>
+              <button onClick={() => { setAssemblyTab('actas'); setSelectedAssembly(null); }} className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all ${assemblyTab === 'actas' ? 'bg-blue-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-100'}`}>
+                Actas
+              </button>
+              <button onClick={() => { setAssemblyTab('cambios'); setSelectedAssembly(null); }} className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all ${assemblyTab === 'cambios' ? 'bg-blue-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-100'}`}>
+                Cambios
+              </button>
+            </div>
+
+            {/* Contenido */}
+            <div className="p-3 sm:p-4 overflow-y-auto flex-1 space-y-2">
+              {!selectedAssembly ? (
+                assemblyTab === 'asambleas' ? (
+                  assemblies.map(assembly => (
+                    <div key={assembly.id} onClick={() => setSelectedAssembly(assembly)} className="p-3 sm:p-4 bg-blue-50 border border-blue-200 rounded-lg hover:shadow-md transition-all cursor-pointer">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="px-2 py-1 text-xs font-semibold rounded-full bg-blue-200 text-blue-800">Acta #{assembly.numero}</span>
+                            <span className={`px-2 py-1 text-xs font-semibold rounded-full ${assembly.tipo === 'Ordinaria' ? 'bg-green-200 text-green-800' : 'bg-orange-200 text-orange-800'}`}>{assembly.tipo}</span>
+                            <span className="text-xs text-slate-500">{assembly.fecha}</span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-slate-600 mt-1">{assembly.resumen}</p>
+                          <p className="text-xs text-slate-500 mt-2">Presidente: {assembly.presidente} | Asistentes: {assembly.asistentes}/{assembly.quorum}</p>
+                        </div>
+                        <button className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700">PDF</button>
+                      </div>
+                    </div>
+                  ))
+                ) : assemblyTab === 'actas' ? (
+                  assemblies.map(assembly => (
+                    <div key={assembly.id} className="p-3 sm:p-4 bg-slate-50 border border-slate-200 rounded-lg hover:shadow-md transition-all cursor-pointer">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1">
+                          <h4 className="font-bold text-slate-900 text-sm">Acta #{assembly.numero} - {assembly.fecha}</h4>
+                          <p className="text-xs text-slate-600 mt-1">Asamblea {assembly.tipo}</p>
+                          <p className="text-xs text-slate-500 mt-1">Estado: Aprobada</p>
+                        </div>
+                        <button className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700">PDF</button>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="space-y-2">
+                    {assemblies.flatMap(a => a.decisiones).map((d, i) => (
+                      <div key={i} className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                        <h4 className="font-bold text-slate-900 text-sm">{d.titulo}</h4>
+                        <p className="text-xs text-slate-600 mt-1">Implementacion: {d.implementacion}</p>
+                        <p className="text-xs text-slate-600 mt-1">Estado: {d.estado}</p>
+                      </div>
+                    ))}
+                  </div>
+                )
+              ) : (
+                <div>
+                  <button onClick={() => setSelectedAssembly(null)} className="mb-3 px-3 py-1 bg-slate-200 text-slate-700 rounded text-xs font-semibold hover:bg-slate-300">Volver</button>
+                  <div className="space-y-3">
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h3 className="font-bold text-slate-900 mb-2">Acta #{selectedAssembly.numero} - {selectedAssembly.fecha}</h3>
+                      <p className="text-sm text-slate-600 mb-3">{selectedAssembly.resumen}</p>
+                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4">
+                        <p><strong>Tipo:</strong> {selectedAssembly.tipo}</p>
+                        <p><strong>Presidente:</strong> {selectedAssembly.presidente}</p>
+                        <p><strong>Asistentes:</strong> {selectedAssembly.asistentes}/{selectedAssembly.quorum}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 mb-2 text-sm">Decisiones Tomadas</h4>
+                      <div className="space-y-2">
+                        {selectedAssembly.decisiones.map((d, i) => (
+                          <div key={i} className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                            <p className="font-semibold text-slate-900 text-sm">{d.titulo}</p>
+                            <p className="text-xs text-slate-600 mt-1">Votos: {d.votos.favor} favor, {d.votos.contra} contra, {d.votos.abstencion} abstenciones</p>
+                            <p className="text-xs text-slate-600 mt-1">Implementacion: {d.implementacion}</p>
+                            <p className="text-xs text-slate-600 mt-1">Estado: {d.estado}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="border-t border-slate-200 p-3 sm:p-4 flex-shrink-0">
+              <button onClick={() => setShowAssemblyHistory(false)} className="w-full px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200 transition-colors">Cerrar</button>
             </div>
           </div>
         </div>
