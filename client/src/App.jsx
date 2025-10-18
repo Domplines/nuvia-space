@@ -74,6 +74,7 @@ function App() {
     { id: 'finanzas', label: 'Finanzas', icon: DollarSign, emoji: '💰' },
     { id: 'operaciones', label: 'Operaciones', icon: Wrench, emoji: '🛠️' },
     { id: 'gobernanza', label: 'Gobernanza', icon: Vote, emoji: '⚙️' },
+    { id: 'asistente', label: 'Asistente', icon: Bot, emoji: '⭐' },
     { id: 'perfil', label: 'Perfil de Usuario', icon: User, emoji: '👤' }
   ]
 
@@ -1665,6 +1666,49 @@ function App() {
     </div>
   )
 
+  // Sección: Asistente
+  const AssistantSection = () => (
+    <div className="space-y-6">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col h-[calc(100vh-200px)]">
+        <div className="bg-gradient-to-r from-purple-600 to-purple-700 p-6 rounded-t-2xl text-white flex items-center justify-between">
+          <div>
+            <h3 className="text-2xl font-bold mb-1">Asistente NUVIA</h3>
+            <p className="text-purple-100">Tu asistente de IA para gestión del condominio</p>
+          </div>
+          <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-2xl">⭐</div>
+        </div>
+        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+          {chatMessages.map(msg => (
+            <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${msg.sender === 'user' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-900'}`}>
+                <p className="text-sm">{msg.text}</p>
+                <p className={`text-xs mt-1 ${msg.sender === 'user' ? 'text-blue-100' : 'text-slate-500'}`}>{msg.time}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="p-4 bg-white border-t border-slate-200 rounded-b-2xl">
+          <div className="flex items-center gap-3">
+            <button className="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+              <Paperclip className="w-5 h-5 text-slate-600" />
+            </button>
+            <input
+              type="text"
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+              placeholder="Escribe tu pregunta..."
+              className="flex-1 px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+            <button onClick={handleSendMessage} className="p-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+              <Send className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+
   // Renderizar contenido según sección activa
   const renderContent = () => {
     switch(currentSection) {
@@ -1673,6 +1717,7 @@ function App() {
       case 'finanzas': return <FinanzasSection />
       case 'operaciones': return <OperacionesSection />
       case 'gobernanza': return <GobernanzaSection />
+      case 'asistente': return <AssistantSection />
       case 'perfil': return <PerfilSection />
       default: return <InicioSection />
     }
