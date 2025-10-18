@@ -1,0 +1,168 @@
+  // Sección: Perfil de Usuario
+  const PerfilSection = () => (
+    <div className="space-y-6">
+      {/* Información Personal */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-lg font-bold text-slate-900">Información Personal</h3>
+          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2">
+            <Edit className="w-4 h-4" />
+            Editar
+          </button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Nombre Completo</label>
+            <input type="text" value="Iván Rodríguez" className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" readOnly />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Correo Electrónico</label>
+            <input type="email" value="ivan.rodriguez@email.com" className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" readOnly />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Teléfono</label>
+            <input type="tel" value="809-555-1234" className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" readOnly />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Miembro Desde</label>
+            <input type="text" value="Enero 2022" className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" readOnly />
+          </div>
+        </div>
+      </div>
+
+      {/* Unidades */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Mis Unidades</h3>
+        <div className="space-y-3">
+          {user.units.map(unit => (
+            <div key={unit.id} className="p-4 bg-blue-50 rounded-xl border border-blue-200 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold">
+                  {unit.apt}
+                </div>
+                <div>
+                  <p className="font-semibold text-slate-900">{unit.tower}</p>
+                  <p className="text-sm text-slate-600">Apartamento {unit.apt}</p>
+                </div>
+              </div>
+              <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-blue-100">
+                <ChevronRight className="w-5 h-5 text-slate-600" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Contacto de Emergencia */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Contacto de Emergencia</h3>
+        <div className="p-4 bg-red-50 rounded-xl border border-red-200">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+              <Phone className="w-5 h-5 text-red-600" />
+            </div>
+            <div className="flex-1">
+              <p className="font-semibold text-slate-900">Ana Rodríguez</p>
+              <p className="text-sm text-slate-600">Esposa • 809-555-5678</p>
+            </div>
+            <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-red-100">
+              <Edit className="w-4 h-4 text-slate-600" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Vehículos */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-bold text-slate-900">Vehículos Registrados</h3>
+          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm">
+            + Agregar
+          </button>
+        </div>
+        <div className="space-y-3">
+          <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-slate-200 rounded-lg flex items-center justify-center">
+                <Car className="w-5 h-5 text-slate-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-slate-900">Toyota Corolla 2021</p>
+                <p className="text-sm text-slate-600">Placa: A123456 • Blanco</p>
+              </div>
+            </div>
+            <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <Edit className="w-4 h-4 text-slate-600" />
+            </button>
+          </div>
+          <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-slate-200 rounded-lg flex items-center justify-center">
+                <Car className="w-5 h-5 text-slate-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-slate-900">Honda CRV 2023</p>
+                <p className="text-sm text-slate-600">Placa: B789012 • Gris</p>
+              </div>
+            </div>
+            <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <Edit className="w-4 h-4 text-slate-600" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mascotas */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-bold text-slate-900">Mascotas</h3>
+          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm">
+            + Agregar
+          </button>
+        </div>
+        <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+              <PawPrint className="w-5 h-5 text-amber-600" />
+            </div>
+            <div>
+              <p className="font-semibold text-slate-900">Max</p>
+              <p className="text-sm text-slate-600">Golden Retriever • Dorado</p>
+            </div>
+          </div>
+          <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-amber-100">
+            <Edit className="w-4 h-4 text-slate-600" />
+          </button>
+        </div>
+      </div>
+
+      {/* Configuración */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Configuración</h3>
+        <div className="space-y-2">
+          <button className="w-full flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors">
+            <div className="flex items-center gap-3">
+              <Settings className="w-5 h-5 text-slate-600" />
+              <span className="font-medium text-slate-900">Configuración de cuenta</span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-slate-400" />
+          </button>
+          <button className="w-full flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors">
+            <div className="flex items-center gap-3">
+              <Bell className="w-5 h-5 text-slate-600" />
+              <span className="font-medium text-slate-900">Notificaciones</span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-slate-400" />
+          </button>
+          <button className="w-full flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors">
+            <div className="flex items-center gap-3">
+              <Shield className="w-5 h-5 text-slate-600" />
+              <span className="font-medium text-slate-900">Privacidad y seguridad</span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-slate-400" />
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+

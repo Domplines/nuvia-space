@@ -862,167 +862,6 @@ function App() {
     </div>
   )
 
-  // Sección: Asistente NUVIA
-  const AsistenteSection = () => {
-    const [chatMessages, setChatMessages] = useState([
-      { id: 1, sender: 'assistant', text: '¡Hola! Soy NUVIA, tu asistente de IA. ¿En qué puedo ayudarte hoy?', time: 'Ahora' }
-    ])
-    const [chatInput, setChatInput] = useState('')
-
-    const quickSuggestions = [
-      { id: 1, text: "¿Cuál es mi saldo actual?", icon: "💰" },
-      { id: 2, text: "¿Cuándo es la próxima asamblea?", icon: "📅" },
-      { id: 3, text: "Estado de mi última incidencia", icon: "🔧" },
-      { id: 4, text: "Horarios de áreas comunes", icon: "🏊" },
-      { id: 5, text: "Configurar pago automático", icon: "🔄" },
-      { id: 6, text: "¿Puedo alquilar por Airbnb?", icon: "🏠" }
-    ]
-
-    const handleSendMessage = () => {
-      if (chatInput.trim() === '') return
-      
-      const newMessage = {
-        id: chatMessages.length + 1,
-        sender: 'user',
-        text: chatInput,
-        time: 'Ahora'
-      }
-      
-      setChatMessages([...chatMessages, newMessage])
-      setChatInput('')
-      
-      setTimeout(() => {
-        const assistantResponse = {
-          id: chatMessages.length + 2,
-          sender: 'assistant',
-          text: '¡Entendido! Estoy procesando tu solicitud. ¿Hay algo más en lo que pueda ayudarte?',
-          time: 'Ahora'
-        }
-        setChatMessages(prev => [...prev, assistantResponse])
-      }, 1000)
-    }
-
-    return (
-      <div className="space-y-6">
-        {/* Header del Asistente */}
-        <div className="bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl">
-              🤖
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-1">Asistente NUVIA</h3>
-              <p className="text-purple-100">Disponible 24/7 para ayudarte con pagos, reservas, consultas y más</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Chat */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-          <div className="h-96 overflow-y-auto p-6 space-y-4">
-            {chatMessages.map(msg => (
-              <div key={msg.id} className={`flex gap-3 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                {msg.sender === 'assistant' && (
-                  <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0 text-sm">
-                    🤖
-                  </div>
-                )}
-                <div className={`max-w-md ${msg.sender === 'user' ? 'bg-blue-600 text-white rounded-2xl rounded-tr-none' : 'bg-slate-100 text-slate-900 rounded-2xl rounded-tl-none'} p-4`}>
-                  <p className="text-sm">{msg.text}</p>
-                  <span className={`text-xs mt-2 block ${msg.sender === 'user' ? 'text-blue-200' : 'text-slate-500'}`}>{msg.time}</span>
-                </div>
-                {msg.sender === 'user' && (
-                  <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    👤
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="border-t border-slate-200 p-4">
-            <div className="flex gap-2 mb-3">
-              <input 
-                type="text" 
-                value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                placeholder="Escribe tu pregunta..." 
-                className="flex-1 px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" 
-              />
-              <button 
-                onClick={handleSendMessage}
-                className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center hover:bg-blue-700 transition-colors">
-                <Send className="w-5 h-5 text-white" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Sugerencias Rápidas */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-          <h3 className="text-lg font-bold text-slate-900 mb-4">Sugerencias Rápidas</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {quickSuggestions.map(suggestion => (
-              <button 
-                key={suggestion.id}
-                onClick={() => setChatInput(suggestion.text)}
-                className="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-blue-50 hover:border-blue-300 transition-all text-left">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">{suggestion.icon}</span>
-                  <span className="text-sm font-semibold text-slate-900">{suggestion.text}</span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Funcionalidades */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                <CheckCircle className="w-5 h-5 text-green-600" />
-              </div>
-              <h4 className="font-bold text-slate-900">Automatización Inteligente</h4>
-            </div>
-            <p className="text-sm text-slate-600">Recordatorios automáticos de pagos, reportes y seguimientos sin intervención humana.</p>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-blue-600" />
-              </div>
-              <h4 className="font-bold text-slate-900">Detección Predictiva</h4>
-            </div>
-            <p className="text-sm text-slate-600">Alertas preventivas de mantenimiento y detección temprana de problemas.</p>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                <FileText className="w-5 h-5 text-purple-600" />
-              </div>
-              <h4 className="font-bold text-slate-900">Consulta de Reglamento</h4>
-            </div>
-            <p className="text-sm text-slate-600">Pregunta sobre el reglamento interno y obtén respuestas instantáneas.</p>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
-                <Users className="w-5 h-5 text-amber-600" />
-              </div>
-              <h4 className="font-bold text-slate-900">Gestión de Permisos</h4>
-            </div>
-            <p className="text-sm text-slate-600">Distinción automática entre propietarios e inquilinos con permisos específicos.</p>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   // Sección: Perfil de Usuario
   const PerfilSection = () => (
     <div className="space-y-6">
@@ -1190,6 +1029,7 @@ function App() {
       </div>
     </div>
   )
+
 
   // Componente: Dashboard de Reportes Financieros
   const FinancialReportsDashboard = () => (
@@ -1736,22 +1576,24 @@ function App() {
       </div>
 
       {/* Botón Flotante del Asistente AI */}
-      <button
-        onClick={() => setShowAssistant(!showAssistant)}
-        className="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-700 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all duration-300 z-40 group"
-      >
-        <Star className="w-8 h-8 text-white fill-white" />
-        <span className="absolute -top-1 -left-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold text-white">7</span>
-        <div className="absolute right-full mr-3 px-3 py-2 bg-slate-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-          Asistente NUVIA
-        </div>
-      </button>
+      {currentSection !== 'asistente' && (
+        <button
+          onClick={() => setShowAssistant(!showAssistant)}
+          className="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-700 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all duration-300 z-40 group"
+        >
+          <Star className="w-8 h-8 text-white fill-white" />
+          <span className="absolute -top-1 -left-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold text-white">7</span>
+          <div className="absolute right-full mr-3 px-3 py-2 bg-slate-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Asistente NUVIA
+          </div>
+        </button>
+      )}
 
       {/* Dashboard de Reportes Financieros */}
       {showFinancialReports && <FinancialReportsDashboard />}
 
       {/* Chatbot Flotante del Asistente */}
-      {showAssistant && (
+      {showAssistant && currentSection !== 'asistente' && (
         <div className="fixed bottom-24 right-4 sm:right-6 w-full sm:w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-bottom-4 flex flex-col max-h-[calc(100vh-10rem)]">
           {/* Header */}
           <div className="bg-gradient-to-r from-purple-500 to-blue-600 p-3 sm:p-4 flex items-center justify-between flex-shrink-0">
