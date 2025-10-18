@@ -1,0 +1,1782 @@
+import { useState } from 'react'
+import { 
+  Home, MessageCircle, DollarSign, Settings, Vote, Bot, User,
+  Bell, CreditCard, AlertTriangle, TrendingUp, TrendingDown, Clock,
+  CheckCircle, XCircle, Calendar, FileText, BarChart3, PieChart,
+  Users, Wrench, Send, Heart, Download, Eye, ChevronRight,
+  Mail, Phone, Shield, Car, PawPrint, Edit, LogOut, Menu, X,
+  Building2, Sparkles, Search, Filter, ArrowUpRight, ArrowDownRight, Star
+} from 'lucide-react'
+import './App.css'
+
+function App() {
+  const [currentSection, setCurrentSection] = useState('inicio')
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [showNotifications, setShowNotifications] = useState(false)
+  const [showFinancialReports, setShowFinancialReports] = useState(false)
+  const [showAssistant, setShowAssistant] = useState(false)
+  const [chatMessages, setChatMessages] = useState([
+    { id: 1, sender: 'assistant', text: '¡Hola! Soy NUVIA, tu asistente de IA. ¿En qué puedo ayudarte hoy?', time: 'Ahora' }
+  ])
+  const [chatInput, setChatInput] = useState('')
+
+  const user = {
+    name: "Iván Rodríguez",
+    role: "Propietario",
+    avatar: "👤",
+    units: [
+      { id: 1, tower: "Torre Aurora", apt: "11B" },
+      { id: 2, tower: "Torre Sol", apt: "5A" }
+    ]
+  }
+
+  const menuItems = [
+    { id: 'inicio', label: 'Inicio', icon: Home, emoji: '🏠' },
+    { id: 'comunicacion', label: 'Comunicación', icon: MessageCircle, emoji: '💬' },
+    { id: 'finanzas', label: 'Finanzas', icon: DollarSign, emoji: '💰' },
+    { id: 'operaciones', label: 'Operaciones', icon: Wrench, emoji: '🛠️' },
+    { id: 'gobernanza', label: 'Gobernanza', icon: Vote, emoji: '⚙️' },
+    { id: 'perfil', label: 'Perfil de Usuario', icon: User, emoji: '👤' }
+  ]
+
+  const notifications = [
+    { id: 1, type: "payment", title: "Pago próximo a vencer", message: "Tu pago vence en 3 días", time: "Hace 1 h", read: false },
+    { id: 2, type: "vote", title: "Nueva votación", message: "Renovación de limpieza", time: "Hace 3 h", read: false },
+    { id: 3, type: "alert", title: "Corte de agua", message: "Mañana 8:00 AM - 12:00 PM", time: "Hace 5 h", read: true }
+  ]
+
+  const unreadCount = notifications.filter(n => !n.read).length
+
+  const quickSuggestions = [
+    { id: 1, text: "¿Cuál es mi saldo actual?", icon: "💰" },
+    { id: 2, text: "¿Cuándo es la próxima asamblea?", icon: "📅" },
+    { id: 3, text: "Estado de mi última incidencia", icon: "🔧" },
+    { id: 4, text: "Horarios de áreas comunes", icon: "🏊" },
+    { id: 5, text: "Configurar pago automático", icon: "🔄" },
+    { id: 6, text: "¿Puedo alquilar por Airbnb?", icon: "🏠" }
+  ]
+
+  const handleSendMessage = () => {
+    if (chatInput.trim() === '') return
+    
+    const newMessage = {
+      id: chatMessages.length + 1,
+      sender: 'user',
+      text: chatInput,
+      time: 'Ahora'
+    }
+    
+    setChatMessages([...chatMessages, newMessage])
+    setChatInput('')
+    
+    setTimeout(() => {
+      const assistantResponse = {
+        id: chatMessages.length + 2,
+        sender: 'assistant',
+        text: '¡Entendido! Estoy procesando tu solicitud. ¿Hay algo más en lo que pueda ayudarte?',
+        time: 'Ahora'
+      }
+      setChatMessages(prev => [...prev, assistantResponse])
+    }, 1000)
+  }
+
+  // Componente de Sidebar
+  const Sidebar = () => (
+    <div className={`fixed left-0 top-0 h-screen bg-gradient-to-b from-blue-600 to-blue-800 text-white transition-all duration-300 z-40 ${sidebarOpen ? 'w-64' : 'w-20'}`}>
+      <div className="p-6 flex items-center justify-between border-b border-white/10">
+        {sidebarOpen && (
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-2xl">
+              🏢
+            </div>
+            <div>
+              <h1 className="font-bold text-lg">NUVIA</h1>
+              <p className="text-xs text-blue-200">Gestión Inteligente</p>
+            </div>
+          </div>
+        )}
+        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors">
+          {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      <nav className="p-4 space-y-2">
+        {menuItems.map(item => (
+          <button
+            key={item.id}
+            onClick={() => setCurrentSection(item.id)}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+              currentSection === item.id 
+                ? 'bg-white text-blue-600 shadow-lg' 
+                : 'text-white hover:bg-white/10'
+            }`}
+          >
+            <span className="text-xl">{item.emoji}</span>
+            {sidebarOpen && <span className="font-semibold">{item.label}</span>}
+          </button>
+        ))}
+      </nav>
+
+      {sidebarOpen && (
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-xl">
+              {user.avatar}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-sm truncate">{user.name}</p>
+              <p className="text-xs text-blue-200">{user.role}</p>
+            </div>
+          </div>
+          <button className="w-full bg-white/10 hover:bg-white/20 text-white py-2 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+            <LogOut className="w-4 h-4" />
+            Cerrar Sesión
+          </button>
+        </div>
+      )}
+    </div>
+  )
+
+  // Componente de Header
+  const Header = () => (
+    <div className="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between">
+      <div>
+        <h2 className="text-2xl font-bold text-slate-900">
+          {menuItems.find(item => item.id === currentSection)?.label}
+        </h2>
+        <p className="text-sm text-slate-500 mt-1">
+          {user.units[0].tower} - Apt {user.units[0].apt}
+        </p>
+      </div>
+      <div className="flex items-center gap-4">
+        <button className="relative w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center hover:bg-slate-200 transition-colors"
+          onClick={() => setShowNotifications(!showNotifications)}>
+          <Bell className="w-5 h-5 text-slate-600" />
+          {unreadCount > 0 && (
+            <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-semibold">
+              {unreadCount}
+            </span>
+          )}
+        </button>
+      </div>
+    </div>
+  )
+
+  // Sección: Inicio
+  const InicioSection = () => (
+    <div className="space-y-6">
+      {/* Accesos Rápidos */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Accesos Rápidos</h3>
+        <div className="grid grid-cols-3 gap-4">
+          <button className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl hover:shadow-md transition-all border border-blue-200">
+            <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-3 mx-auto">
+              <CreditCard className="w-6 h-6 text-white" />
+            </div>
+            <p className="font-semibold text-slate-900 text-sm">Pagar</p>
+          </button>
+          <button className="p-4 bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl hover:shadow-md transition-all border border-orange-200">
+            <div className="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center mb-3 mx-auto">
+              <Wrench className="w-6 h-6 text-white" />
+            </div>
+            <p className="font-semibold text-slate-900 text-sm">Reportar</p>
+          </button>
+          <button className="p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl hover:shadow-md transition-all border border-purple-200">
+            <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mb-3 mx-auto">
+              <Calendar className="w-6 h-6 text-white" />
+            </div>
+            <p className="font-semibold text-slate-900 text-sm">Reservar</p>
+          </button>
+        </div>
+      </div>
+
+      {/* Resumen de Pagos */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white shadow-lg">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+              <CheckCircle className="w-6 h-6" />
+            </div>
+            <TrendingUp className="w-6 h-6 text-white/60" />
+          </div>
+          <h3 className="text-sm font-medium text-green-100 mb-1">Pagos al Día</h3>
+          <p className="text-3xl font-bold">RD$ 8,450</p>
+          <p className="text-xs text-green-100 mt-2">Último pago: 15 sep 2024</p>
+        </div>
+
+        <div className="bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl p-6 text-white shadow-lg">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+              <Clock className="w-6 h-6" />
+            </div>
+            <AlertTriangle className="w-6 h-6 text-white/60" />
+          </div>
+          <h3 className="text-sm font-medium text-amber-100 mb-1">Próximo Vencimiento</h3>
+          <p className="text-3xl font-bold">25 Oct</p>
+          <p className="text-xs text-amber-100 mt-2">Monto: RD$ 8,450</p>
+        </div>
+
+        <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+              <BarChart3 className="w-6 h-6" />
+            </div>
+            <Sparkles className="w-6 h-6 text-white/60" />
+          </div>
+          <h3 className="text-sm font-medium text-blue-100 mb-1">NUVIA Score</h3>
+          <p className="text-3xl font-bold">95/100</p>
+          <p className="text-xs text-blue-100 mt-2">Excelente desempeño</p>
+        </div>
+      </div>
+
+      {/* Incidencias Activas */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-bold text-slate-900">Incidencias Activas</h3>
+          <button className="text-blue-600 hover:text-blue-700 font-semibold text-sm flex items-center gap-1">
+            Ver todas <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between p-4 bg-amber-50 rounded-xl border border-amber-200">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+                <Wrench className="w-5 h-5 text-amber-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-slate-900">Ruido excesivo vecino 12A</p>
+                <p className="text-sm text-slate-600">Asignado a: Seguridad • 12 oct</p>
+              </div>
+            </div>
+            <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-semibold">
+              En proceso
+            </span>
+          </div>
+          <div className="flex items-center justify-between p-4 bg-red-50 rounded-xl border border-red-200">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                <AlertTriangle className="w-5 h-5 text-red-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-slate-900">Fuga de agua en estacionamiento</p>
+                <p className="text-sm text-slate-600">Asignado a: Mantenimiento • 14 oct</p>
+              </div>
+            </div>
+            <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-semibold">
+              Abierta
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Últimas Notificaciones */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Últimas Notificaciones</h3>
+        <div className="space-y-3">
+          {notifications.slice(0, 3).map(notif => (
+            <div key={notif.id} className={`p-4 rounded-xl border ${notif.read ? 'bg-slate-50 border-slate-200' : 'bg-blue-50 border-blue-200'}`}>
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <p className="font-semibold text-slate-900">{notif.title}</p>
+                  <p className="text-sm text-slate-600 mt-1">{notif.message}</p>
+                </div>
+                <span className="text-xs text-slate-400">{notif.time}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+
+    </div>
+  )
+
+  // Sección: Comunicación
+  const ComunicacionSection = () => (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Chat con Administración */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-bold text-slate-900">Chat con Administración</h3>
+            <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+          </div>
+          <div className="space-y-3 mb-4">
+            <div className="flex gap-3">
+              <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                🏢
+              </div>
+              <div className="bg-slate-100 rounded-2xl rounded-tl-none p-3 max-w-xs">
+                <p className="text-sm text-slate-900">Buenos días, ¿en qué podemos ayudarte?</p>
+                <span className="text-xs text-slate-500 mt-1 block">10:30 AM</span>
+              </div>
+            </div>
+            <div className="flex gap-3 justify-end">
+              <div className="bg-blue-600 rounded-2xl rounded-tr-none p-3 max-w-xs">
+                <p className="text-sm text-white">Necesito información sobre el próximo pago</p>
+                <span className="text-xs text-blue-200 mt-1 block">10:32 AM</span>
+              </div>
+              <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                👤
+              </div>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <input type="text" placeholder="Escribe un mensaje..." className="flex-1 px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center hover:bg-blue-700 transition-colors">
+              <Send className="w-5 h-5 text-white" />
+            </button>
+          </div>
+        </div>
+
+        {/* Boletines y Avisos */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <h3 className="text-lg font-bold text-slate-900 mb-4">Boletines y Avisos</h3>
+          <div className="space-y-3">
+            <div className="p-4 bg-blue-50 rounded-xl border border-blue-200">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-5 h-5 text-white" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-semibold text-slate-900">Reunión mensual</p>
+                  <p className="text-sm text-slate-600 mt-1">Sábado 20 de octubre a las 10:00 AM</p>
+                  <span className="text-xs text-slate-500 mt-2 block">Hace 2 horas</span>
+                </div>
+              </div>
+            </div>
+            <div className="p-4 bg-amber-50 rounded-xl border border-amber-200">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 bg-amber-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <AlertTriangle className="w-5 h-5 text-white" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-semibold text-slate-900">Corte de agua programado</p>
+                  <p className="text-sm text-slate-600 mt-1">Mañana de 8:00 AM a 12:00 PM</p>
+                  <span className="text-xs text-slate-500 mt-2 block">Hace 5 horas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Canal de Mediación */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Canal de Mediación Vecinal</h3>
+        <p className="text-slate-600 mb-4">Resuelve conflictos de manera estructurada y profesional.</p>
+        <button className="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg transition-all">
+          Iniciar Mediación
+        </button>
+      </div>
+
+      {/* Minutas Digitales */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Minutas Digitales</h3>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <FileText className="w-5 h-5 text-slate-600" />
+              <div>
+                <p className="font-semibold text-slate-900">Acta reunión septiembre 2024</p>
+                <p className="text-sm text-slate-600">20 sep 2024</p>
+              </div>
+            </div>
+            <Download className="w-5 h-5 text-slate-400" />
+          </div>
+          <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <FileText className="w-5 h-5 text-slate-600" />
+              <div>
+                <p className="font-semibold text-slate-900">Acta reunión agosto 2024</p>
+                <p className="text-sm text-slate-600">15 ago 2024</p>
+              </div>
+            </div>
+            <Download className="w-5 h-5 text-slate-400" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+
+  // Sección: Finanzas
+  const FinanzasSection = () => (
+    <div className="space-y-6">
+      {/* Dashboard Financiero */}
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-green-600" />
+            </div>
+            <ArrowUpRight className="w-4 h-4 text-green-600" />
+          </div>
+          <p className="text-sm text-slate-600 mb-1">Ingresos del Mes</p>
+          <p className="text-2xl font-bold text-slate-900">RD$ 450K</p>
+        </div>
+
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+              <TrendingDown className="w-5 h-5 text-red-600" />
+            </div>
+            <ArrowDownRight className="w-4 h-4 text-red-600" />
+          </div>
+          <p className="text-sm text-slate-600 mb-1">Egresos del Mes</p>
+          <p className="text-2xl font-bold text-slate-900">RD$ 320K</p>
+        </div>
+
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+              <PieChart className="w-5 h-5 text-blue-600" />
+            </div>
+          </div>
+          <p className="text-sm text-slate-600 mb-1">Balance</p>
+          <p className="text-2xl font-bold text-slate-900">RD$ 130K</p>
+        </div>
+
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+              <AlertTriangle className="w-5 h-5 text-amber-600" />
+            </div>
+          </div>
+          <p className="text-sm text-slate-600 mb-1">Moras Pendientes</p>
+          <p className="text-2xl font-bold text-slate-900">12</p>
+        </div>
+
+        {/* Panel de Transparencia */}
+        <button 
+          onClick={() => setShowFinancialReports(true)}
+          className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 border border-blue-200 hover:shadow-md transition-all text-left"
+        >
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+              <Eye className="w-5 h-5 text-white" />
+            </div>
+            <BarChart3 className="w-4 h-4 text-blue-600" />
+          </div>
+          <p className="text-sm text-slate-600 mb-1">Transparencia</p>
+          <p className="text-lg font-bold text-slate-900">Ver Reportes</p>
+        </button>
+      </div>
+
+      {/* Pasarela de Pago */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Realizar Pago</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Monto a Pagar</label>
+            <div className="relative">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">RD$</span>
+              <input type="text" value="8,450" className="w-full pl-14 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-lg" />
+            </div>
+            <div className="mt-4 space-y-2">
+              <div className="flex justify-between text-sm">
+                <span className="text-slate-600">Cuota de mantenimiento</span>
+                <span className="font-semibold text-slate-900">RD$ 7,500</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-slate-600">Agua</span>
+                <span className="font-semibold text-slate-900">RD$ 650</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-slate-600">Seguridad</span>
+                <span className="font-semibold text-slate-900">RD$ 300</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Método de Pago</label>
+            <div className="space-y-3">
+              <button className="w-full p-4 bg-blue-50 border-2 border-blue-500 rounded-xl flex items-center gap-3 hover:bg-blue-100 transition-colors">
+                <CreditCard className="w-5 h-5 text-blue-600" />
+                <div className="text-left">
+                  <p className="font-semibold text-slate-900">Tarjeta •••• 4532</p>
+                  <p className="text-xs text-slate-600">Visa</p>
+                </div>
+              </button>
+              <button className="w-full p-4 bg-slate-50 border-2 border-slate-200 rounded-xl flex items-center gap-3 hover:bg-slate-100 transition-colors">
+                <Building2 className="w-5 h-5 text-slate-600" />
+                <div className="text-left">
+                  <p className="font-semibold text-slate-900">Transferencia Bancaria</p>
+                  <p className="text-xs text-slate-600">Banco Popular</p>
+                </div>
+              </button>
+            </div>
+            <button className="w-full mt-4 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl font-bold hover:shadow-lg transition-all">
+              Pagar Ahora
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Historial de Pagos */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Historial de Pagos</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-slate-200">
+                <th className="text-left py-3 px-4 text-sm font-semibold text-slate-700">Fecha</th>
+                <th className="text-left py-3 px-4 text-sm font-semibold text-slate-700">Monto</th>
+                <th className="text-left py-3 px-4 text-sm font-semibold text-slate-700">Método</th>
+                <th className="text-left py-3 px-4 text-sm font-semibold text-slate-700">Estado</th>
+                <th className="text-left py-3 px-4 text-sm font-semibold text-slate-700">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-slate-100 hover:bg-slate-50">
+                <td className="py-3 px-4 text-sm text-slate-900">15 sep 2024</td>
+                <td className="py-3 px-4 text-sm font-semibold text-slate-900">RD$ 8,450</td>
+                <td className="py-3 px-4 text-sm text-slate-600">Tarjeta 4532</td>
+                <td className="py-3 px-4"><span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Completado</span></td>
+                <td className="py-3 px-4"><button className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
+              </tr>
+              <tr className="border-b border-slate-100 hover:bg-slate-50">
+                <td className="py-3 px-4 text-sm text-slate-900">15 ago 2024</td>
+                <td className="py-3 px-4 text-sm font-semibold text-slate-900">RD$ 8,450</td>
+                <td className="py-3 px-4 text-sm text-slate-600">Transferencia</td>
+                <td className="py-3 px-4"><span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Completado</span></td>
+                <td className="py-3 px-4"><button className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
+              </tr>
+              <tr className="hover:bg-slate-50">
+                <td className="py-3 px-4 text-sm text-slate-900">15 jul 2024</td>
+                <td className="py-3 px-4 text-sm font-semibold text-slate-900">RD$ 8,450</td>
+                <td className="py-3 px-4 text-sm text-slate-600">Tarjeta 4532</td>
+                <td className="py-3 px-4"><span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Completado</span></td>
+                <td className="py-3 px-4"><button className="text-blue-600 hover:text-blue-700 text-sm font-semibold">Ver recibo</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+    </div>
+  )
+
+  // Sección: Operaciones
+  const OperacionesSection = () => (
+    <div className="space-y-6">
+      {/* Reporte de Incidencias */}
+      <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl p-6 text-white shadow-lg">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-xl font-bold mb-2">Reportar Incidencia</h3>
+            <p className="text-orange-100">Reporta problemas y da seguimiento en tiempo real</p>
+          </div>
+          <button className="px-6 py-3 bg-white text-orange-600 rounded-xl font-bold hover:shadow-xl transition-all">
+            + Nueva Incidencia
+          </button>
+        </div>
+      </div>
+
+      {/* Seguimiento de Incidencias */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Mis Incidencias</h3>
+        <div className="space-y-3">
+          <div className="p-4 bg-amber-50 rounded-xl border border-amber-200">
+            <div className="flex items-start justify-between mb-3">
+              <div className="flex-1">
+                <h4 className="font-bold text-slate-900">Ruido excesivo vecino 12A</h4>
+                <p className="text-sm text-slate-600 mt-1">Asignado a: Seguridad • 12 oct</p>
+              </div>
+              <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-semibold">En proceso</span>
+            </div>
+            <div className="flex gap-2">
+              <button className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Ver Detalles</button>
+              <button className="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200">Comentar</button>
+            </div>
+          </div>
+          <div className="p-4 bg-red-50 rounded-xl border border-red-200">
+            <div className="flex items-start justify-between mb-3">
+              <div className="flex-1">
+                <h4 className="font-bold text-slate-900">Fuga de agua en estacionamiento</h4>
+                <p className="text-sm text-slate-600 mt-1">Asignado a: Mantenimiento • 14 oct</p>
+              </div>
+              <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-semibold">Abierta</span>
+            </div>
+            <div className="flex gap-2">
+              <button className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Ver Detalles</button>
+              <button className="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200">Comentar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mantenimiento Preventivo */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Mantenimiento Preventivo</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 bg-green-50 rounded-xl border border-green-200">
+            <div className="flex items-center gap-3 mb-2">
+              <CheckCircle className="w-5 h-5 text-green-600" />
+              <h4 className="font-semibold text-slate-900">Revisión de ascensores</h4>
+            </div>
+            <p className="text-sm text-slate-600">Próxima revisión: 25 oct 2024</p>
+          </div>
+          <div className="p-4 bg-blue-50 rounded-xl border border-blue-200">
+            <div className="flex items-center gap-3 mb-2">
+              <Clock className="w-5 h-5 text-blue-600" />
+              <h4 className="font-semibold text-slate-900">Limpieza de cisternas</h4>
+            </div>
+            <p className="text-sm text-slate-600">Próxima limpieza: 30 oct 2024</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Reservas de Áreas Comunes */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Reservar Áreas Comunes</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="p-4 bg-blue-50 rounded-xl border border-blue-200 hover:shadow-md transition-all cursor-pointer">
+            <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-3 text-2xl">
+              🏊
+            </div>
+            <h4 className="font-semibold text-slate-900 mb-1">Piscina</h4>
+            <p className="text-sm text-slate-600">Disponible 8AM - 8PM</p>
+          </div>
+          <div className="p-4 bg-purple-50 rounded-xl border border-purple-200 hover:shadow-md transition-all cursor-pointer">
+            <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mb-3 text-2xl">
+              🎉
+            </div>
+            <h4 className="font-semibold text-slate-900 mb-1">Salón de Eventos</h4>
+            <p className="text-sm text-slate-600">Reserva previa</p>
+          </div>
+          <div className="p-4 bg-green-50 rounded-xl border border-green-200 hover:shadow-md transition-all cursor-pointer">
+            <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mb-3 text-2xl">
+              💪
+            </div>
+            <h4 className="font-semibold text-slate-900 mb-1">Gimnasio</h4>
+            <p className="text-sm text-slate-600">Disponible 6AM - 10PM</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Registro Digital */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Registro Digital</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button className="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors text-left">
+            <Users className="w-6 h-6 text-slate-600 mb-2" />
+            <h4 className="font-semibold text-slate-900">Visitas</h4>
+            <p className="text-sm text-slate-600">Registrar visitantes</p>
+          </button>
+          <button className="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors text-left">
+            <FileText className="w-6 h-6 text-slate-600 mb-2" />
+            <h4 className="font-semibold text-slate-900">Permisos</h4>
+            <p className="text-sm text-slate-600">Solicitar permisos</p>
+          </button>
+          <button className="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors text-left">
+            <Building2 className="w-6 h-6 text-slate-600 mb-2" />
+            <h4 className="font-semibold text-slate-900">Mudanzas</h4>
+            <p className="text-sm text-slate-600">Programar mudanzas</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+
+  // Sección: Gobernanza
+  const GobernanzaSection = () => (
+    <div className="space-y-6">
+      {/* Votaciones Virtuales */}
+      <div className="bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-xl font-bold mb-2">Votaciones Activas</h3>
+            <p className="text-purple-100">Tu voz cuenta. Participa en las decisiones de la comunidad</p>
+          </div>
+          <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl">
+            🗳️
+          </div>
+        </div>
+      </div>
+
+      {/* Votaciones */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Votaciones Pendientes</h3>
+        <div className="space-y-4">
+          <div className="p-5 bg-purple-50 rounded-xl border border-purple-200">
+            <h4 className="font-bold text-slate-900 mb-3">¿Aprobar instalación de cámaras en estacionamiento?</h4>
+            <div className="space-y-2 mb-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-slate-700">A favor</span>
+                <span className="text-sm font-semibold text-slate-900">45 votos (69%)</span>
+              </div>
+              <div className="w-full bg-slate-200 rounded-full h-2">
+                <div className="bg-green-500 h-2 rounded-full" style={{width: '69%'}}></div>
+              </div>
+            </div>
+            <div className="space-y-2 mb-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-slate-700">En contra</span>
+                <span className="text-sm font-semibold text-slate-900">12 votos (18%)</span>
+              </div>
+              <div className="w-full bg-slate-200 rounded-full h-2">
+                <div className="bg-red-500 h-2 rounded-full" style={{width: '18%'}}></div>
+              </div>
+            </div>
+            <div className="space-y-2 mb-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-slate-700">Abstención</span>
+                <span className="text-sm font-semibold text-slate-900">8 votos (13%)</span>
+              </div>
+              <div className="w-full bg-slate-200 rounded-full h-2">
+                <div className="bg-slate-400 h-2 rounded-full" style={{width: '13%'}}></div>
+              </div>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-slate-500">Cierra en 3 días</span>
+              <button className="px-6 py-2 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                Votar Ahora
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Documentos Oficiales */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Documentos Oficiales</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <div className="text-3xl">📄</div>
+              <div>
+                <p className="font-semibold text-slate-900">Reglamento interno 2024</p>
+                <p className="text-xs text-slate-600">PDF • 2.4 MB</p>
+              </div>
+            </div>
+            <Download className="w-5 h-5 text-slate-400" />
+          </div>
+          <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <div className="text-3xl">📋</div>
+              <div>
+                <p className="font-semibold text-slate-900">Acta reunión septiembre</p>
+                <p className="text-xs text-slate-600">PDF • 890 KB</p>
+              </div>
+            </div>
+            <Download className="w-5 h-5 text-slate-400" />
+          </div>
+          <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <div className="text-3xl">📊</div>
+              <div>
+                <p className="font-semibold text-slate-900">Presupuesto anual 2024</p>
+                <p className="text-xs text-slate-600">Excel • 1.2 MB</p>
+              </div>
+            </div>
+            <Download className="w-5 h-5 text-slate-400" />
+          </div>
+          <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer">
+            <div className="flex items-center gap-3">
+              <div className="text-3xl">🗺️</div>
+              <div>
+                <p className="font-semibold text-slate-900">Planos áreas comunes</p>
+                <p className="text-xs text-slate-600">PDF • 5.8 MB</p>
+              </div>
+            </div>
+            <Download className="w-5 h-5 text-slate-400" />
+          </div>
+        </div>
+      </div>
+
+      {/* Panel de Indicadores (KPIs) */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Indicadores de Gestión (KPIs)</h3>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="p-4 bg-green-50 rounded-xl border border-green-200">
+            <p className="text-sm text-slate-600 mb-1">Tasa de Pago</p>
+            <p className="text-3xl font-bold text-green-600">94%</p>
+          </div>
+          <div className="p-4 bg-blue-50 rounded-xl border border-blue-200">
+            <p className="text-sm text-slate-600 mb-1">Satisfacción</p>
+            <p className="text-3xl font-bold text-blue-600">4.6/5</p>
+          </div>
+          <div className="p-4 bg-purple-50 rounded-xl border border-purple-200">
+            <p className="text-sm text-slate-600 mb-1">Participación</p>
+            <p className="text-3xl font-bold text-purple-600">78%</p>
+          </div>
+          <div className="p-4 bg-amber-50 rounded-xl border border-amber-200">
+            <p className="text-sm text-slate-600 mb-1">Incidencias</p>
+            <p className="text-3xl font-bold text-amber-600">12</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Registro Histórico */}
+      <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 border border-blue-200">
+        <div className="flex items-center gap-3 mb-3">
+          <FileText className="w-6 h-6 text-blue-600" />
+          <h3 className="text-lg font-bold text-slate-900">Registro Histórico</h3>
+        </div>
+        <p className="text-slate-600 mb-4">Accede al historial completo de decisiones, actas y documentos oficiales del condominio.</p>
+        <button className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors">
+          Ver Historial Completo
+        </button>
+      </div>
+    </div>
+  )
+
+  // Sección: Asistente NUVIA
+  const AsistenteSection = () => {
+    const [chatMessages, setChatMessages] = useState([
+      { id: 1, sender: 'assistant', text: '¡Hola! Soy NUVIA, tu asistente de IA. ¿En qué puedo ayudarte hoy?', time: 'Ahora' }
+    ])
+    const [chatInput, setChatInput] = useState('')
+
+    const quickSuggestions = [
+      { id: 1, text: "¿Cuál es mi saldo actual?", icon: "💰" },
+      { id: 2, text: "¿Cuándo es la próxima asamblea?", icon: "📅" },
+      { id: 3, text: "Estado de mi última incidencia", icon: "🔧" },
+      { id: 4, text: "Horarios de áreas comunes", icon: "🏊" },
+      { id: 5, text: "Configurar pago automático", icon: "🔄" },
+      { id: 6, text: "¿Puedo alquilar por Airbnb?", icon: "🏠" }
+    ]
+
+    const handleSendMessage = () => {
+      if (chatInput.trim() === '') return
+      
+      const newMessage = {
+        id: chatMessages.length + 1,
+        sender: 'user',
+        text: chatInput,
+        time: 'Ahora'
+      }
+      
+      setChatMessages([...chatMessages, newMessage])
+      setChatInput('')
+      
+      setTimeout(() => {
+        const assistantResponse = {
+          id: chatMessages.length + 2,
+          sender: 'assistant',
+          text: '¡Entendido! Estoy procesando tu solicitud. ¿Hay algo más en lo que pueda ayudarte?',
+          time: 'Ahora'
+        }
+        setChatMessages(prev => [...prev, assistantResponse])
+      }, 1000)
+    }
+
+    return (
+      <div className="space-y-6">
+        {/* Header del Asistente */}
+        <div className="bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl">
+              🤖
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-1">Asistente NUVIA</h3>
+              <p className="text-purple-100">Disponible 24/7 para ayudarte con pagos, reservas, consultas y más</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Chat */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div className="h-96 overflow-y-auto p-6 space-y-4">
+            {chatMessages.map(msg => (
+              <div key={msg.id} className={`flex gap-3 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                {msg.sender === 'assistant' && (
+                  <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0 text-sm">
+                    🤖
+                  </div>
+                )}
+                <div className={`max-w-md ${msg.sender === 'user' ? 'bg-blue-600 text-white rounded-2xl rounded-tr-none' : 'bg-slate-100 text-slate-900 rounded-2xl rounded-tl-none'} p-4`}>
+                  <p className="text-sm">{msg.text}</p>
+                  <span className={`text-xs mt-2 block ${msg.sender === 'user' ? 'text-blue-200' : 'text-slate-500'}`}>{msg.time}</span>
+                </div>
+                {msg.sender === 'user' && (
+                  <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                    👤
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-slate-200 p-4">
+            <div className="flex gap-2 mb-3">
+              <input 
+                type="text" 
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                placeholder="Escribe tu pregunta..." 
+                className="flex-1 px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" 
+              />
+              <button 
+                onClick={handleSendMessage}
+                className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center hover:bg-blue-700 transition-colors">
+                <Send className="w-5 h-5 text-white" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Sugerencias Rápidas */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <h3 className="text-lg font-bold text-slate-900 mb-4">Sugerencias Rápidas</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {quickSuggestions.map(suggestion => (
+              <button 
+                key={suggestion.id}
+                onClick={() => setChatInput(suggestion.text)}
+                className="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-blue-50 hover:border-blue-300 transition-all text-left">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">{suggestion.icon}</span>
+                  <span className="text-sm font-semibold text-slate-900">{suggestion.text}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Funcionalidades */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 text-green-600" />
+              </div>
+              <h4 className="font-bold text-slate-900">Automatización Inteligente</h4>
+            </div>
+            <p className="text-sm text-slate-600">Recordatorios automáticos de pagos, reportes y seguimientos sin intervención humana.</p>
+          </div>
+
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-blue-600" />
+              </div>
+              <h4 className="font-bold text-slate-900">Detección Predictiva</h4>
+            </div>
+            <p className="text-sm text-slate-600">Alertas preventivas de mantenimiento y detección temprana de problemas.</p>
+          </div>
+
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                <FileText className="w-5 h-5 text-purple-600" />
+              </div>
+              <h4 className="font-bold text-slate-900">Consulta de Reglamento</h4>
+            </div>
+            <p className="text-sm text-slate-600">Pregunta sobre el reglamento interno y obtén respuestas instantáneas.</p>
+          </div>
+
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+                <Users className="w-5 h-5 text-amber-600" />
+              </div>
+              <h4 className="font-bold text-slate-900">Gestión de Permisos</h4>
+            </div>
+            <p className="text-sm text-slate-600">Distinción automática entre propietarios e inquilinos con permisos específicos.</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // Sección: Perfil de Usuario
+  const PerfilSection = () => (
+    <div className="space-y-6">
+      {/* Información Personal */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-lg font-bold text-slate-900">Información Personal</h3>
+          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2">
+            <Edit className="w-4 h-4" />
+            Editar
+          </button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Nombre Completo</label>
+            <input type="text" value="Iván Rodríguez" className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" readOnly />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Correo Electrónico</label>
+            <input type="email" value="ivan.rodriguez@email.com" className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" readOnly />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Teléfono</label>
+            <input type="tel" value="809-555-1234" className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" readOnly />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Miembro Desde</label>
+            <input type="text" value="Enero 2022" className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" readOnly />
+          </div>
+        </div>
+      </div>
+
+      {/* Unidades */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Mis Unidades</h3>
+        <div className="space-y-3">
+          {user.units.map(unit => (
+            <div key={unit.id} className="p-4 bg-blue-50 rounded-xl border border-blue-200 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold">
+                  {unit.apt}
+                </div>
+                <div>
+                  <p className="font-semibold text-slate-900">{unit.tower}</p>
+                  <p className="text-sm text-slate-600">Apartamento {unit.apt}</p>
+                </div>
+              </div>
+              <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-blue-100">
+                <ChevronRight className="w-5 h-5 text-slate-600" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Contacto de Emergencia */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Contacto de Emergencia</h3>
+        <div className="p-4 bg-red-50 rounded-xl border border-red-200">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+              <Phone className="w-5 h-5 text-red-600" />
+            </div>
+            <div className="flex-1">
+              <p className="font-semibold text-slate-900">Ana Rodríguez</p>
+              <p className="text-sm text-slate-600">Esposa • 809-555-5678</p>
+            </div>
+            <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-red-100">
+              <Edit className="w-4 h-4 text-slate-600" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Vehículos */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-bold text-slate-900">Vehículos Registrados</h3>
+          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm">
+            + Agregar
+          </button>
+        </div>
+        <div className="space-y-3">
+          <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-slate-200 rounded-lg flex items-center justify-center">
+                <Car className="w-5 h-5 text-slate-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-slate-900">Toyota Corolla 2021</p>
+                <p className="text-sm text-slate-600">Placa: A123456 • Blanco</p>
+              </div>
+            </div>
+            <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <Edit className="w-4 h-4 text-slate-600" />
+            </button>
+          </div>
+          <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-slate-200 rounded-lg flex items-center justify-center">
+                <Car className="w-5 h-5 text-slate-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-slate-900">Honda CRV 2023</p>
+                <p className="text-sm text-slate-600">Placa: B789012 • Gris</p>
+              </div>
+            </div>
+            <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-slate-100">
+              <Edit className="w-4 h-4 text-slate-600" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mascotas */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-bold text-slate-900">Mascotas</h3>
+          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm">
+            + Agregar
+          </button>
+        </div>
+        <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+              <PawPrint className="w-5 h-5 text-amber-600" />
+            </div>
+            <div>
+              <p className="font-semibold text-slate-900">Max</p>
+              <p className="text-sm text-slate-600">Golden Retriever • Dorado</p>
+            </div>
+          </div>
+          <button className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-amber-100">
+            <Edit className="w-4 h-4 text-slate-600" />
+          </button>
+        </div>
+      </div>
+
+      {/* Configuración */}
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">Configuración</h3>
+        <div className="space-y-2">
+          <button className="w-full flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors">
+            <div className="flex items-center gap-3">
+              <Settings className="w-5 h-5 text-slate-600" />
+              <span className="font-medium text-slate-900">Configuración de cuenta</span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-slate-400" />
+          </button>
+          <button className="w-full flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors">
+            <div className="flex items-center gap-3">
+              <Bell className="w-5 h-5 text-slate-600" />
+              <span className="font-medium text-slate-900">Notificaciones</span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-slate-400" />
+          </button>
+          <button className="w-full flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors">
+            <div className="flex items-center gap-3">
+              <Shield className="w-5 h-5 text-slate-600" />
+              <span className="font-medium text-slate-900">Privacidad y seguridad</span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-slate-400" />
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+
+  // Componente: Dashboard de Reportes Financieros
+  const FinancialReportsDashboard = () => (
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-7xl my-8">
+        {/* Header */}
+        <div className="p-6 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-t-2xl">
+          <div>
+            <h2 className="text-2xl font-bold">Reportes Financieros Completos</h2>
+            <p className="text-blue-100 mt-1">Torre Aurora - Año Fiscal 2024</p>
+          </div>
+          <button 
+            onClick={() => setShowFinancialReports(false)} 
+            className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors"
+          >
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Content */}
+        <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+          {/* KPIs Principales */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border border-green-200">
+              <div className="flex items-center justify-between mb-2">
+                <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-xs font-semibold text-green-700 bg-green-200 px-2 py-1 rounded-full">+12%</span>
+              </div>
+              <p className="text-sm text-green-700 font-medium">Ingresos Totales</p>
+              <p className="text-2xl font-bold text-green-900 mt-1">RD$ 5.4M</p>
+              <p className="text-xs text-green-600 mt-1">Enero - Octubre 2024</p>
+            </div>
+
+            <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-4 border border-red-200">
+              <div className="flex items-center justify-between mb-2">
+                <div className="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center">
+                  <TrendingDown className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-xs font-semibold text-red-700 bg-red-200 px-2 py-1 rounded-full">+8%</span>
+              </div>
+              <p className="text-sm text-red-700 font-medium">Egresos Totales</p>
+              <p className="text-2xl font-bold text-red-900 mt-1">RD$ 3.8M</p>
+              <p className="text-xs text-red-600 mt-1">Enero - Octubre 2024</p>
+            </div>
+
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 border border-blue-200">
+              <div className="flex items-center justify-between mb-2">
+                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                  <DollarSign className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-xs font-semibold text-blue-700 bg-blue-200 px-2 py-1 rounded-full">Positivo</span>
+              </div>
+              <p className="text-sm text-blue-700 font-medium">Balance Neto</p>
+              <p className="text-2xl font-bold text-blue-900 mt-1">RD$ 1.6M</p>
+              <p className="text-xs text-blue-600 mt-1">Superávit acumulado</p>
+            </div>
+
+            <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-4 border border-amber-200">
+              <div className="flex items-center justify-between mb-2">
+                <div className="w-10 h-10 bg-amber-500 rounded-lg flex items-center justify-center">
+                  <AlertTriangle className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-xs font-semibold text-amber-700 bg-amber-200 px-2 py-1 rounded-full">-3%</span>
+              </div>
+              <p className="text-sm text-amber-700 font-medium">Tasa de Morosidad</p>
+              <p className="text-2xl font-bold text-amber-900 mt-1">6.2%</p>
+              <p className="text-xs text-amber-600 mt-1">12 unidades en mora</p>
+            </div>
+          </div>
+
+          {/* Gráficos Visuales */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Gráfico de Ingresos vs Egresos por Mes */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <BarChart3 className="w-5 h-5 text-blue-600" />
+                Ingresos vs Egresos Mensuales
+              </h3>
+              <div className="space-y-3">
+                {[
+                  { mes: 'Enero', ingresos: 525, egresos: 380, color: 'blue' },
+                  { mes: 'Febrero', ingresos: 515, egresos: 395, color: 'blue' },
+                  { mes: 'Marzo', ingresos: 535, egresos: 375, color: 'blue' },
+                  { mes: 'Abril', ingresos: 545, egresos: 410, color: 'green' },
+                  { mes: 'Mayo', ingresos: 540, egresos: 385, color: 'green' },
+                  { mes: 'Junio', ingresos: 549, egresos: 405, color: 'green' },
+                  { mes: 'Julio', ingresos: 542, egresos: 390, color: 'purple' },
+                  { mes: 'Agosto', ingresos: 538, egresos: 400, color: 'purple' },
+                  { mes: 'Septiembre', ingresos: 546, egresos: 385, color: 'purple' },
+                  { mes: 'Octubre', ingresos: 540, egresos: 395, color: 'amber' },
+                ].map((data, idx) => (
+                  <div key={idx} className="space-y-1">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="font-medium text-slate-700">{data.mes}</span>
+                      <span className="text-xs text-slate-500">Balance: RD$ {(data.ingresos - data.egresos)}K</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <div className="flex-1">
+                        <div className="h-8 bg-green-100 rounded-lg overflow-hidden">
+                          <div 
+                            className="h-full bg-gradient-to-r from-green-500 to-green-600 flex items-center justify-end px-2"
+                            style={{ width: `${(data.ingresos / 600) * 100}%` }}
+                          >
+                            <span className="text-xs font-bold text-white">{data.ingresos}K</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <div className="h-8 bg-red-100 rounded-lg overflow-hidden">
+                          <div 
+                            className="h-full bg-gradient-to-r from-red-500 to-red-600 flex items-center justify-end px-2"
+                            style={{ width: `${(data.egresos / 600) * 100}%` }}
+                          >
+                            <span className="text-xs font-bold text-white">{data.egresos}K</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 flex items-center justify-center gap-6 text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 bg-green-500 rounded"></div>
+                  <span className="text-slate-600">Ingresos</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 bg-red-500 rounded"></div>
+                  <span className="text-slate-600">Egresos</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Gráfico de Distribución de Ingresos */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <PieChart className="w-5 h-5 text-purple-600" />
+                Distribución de Ingresos 2024
+              </h3>
+              <div className="space-y-3">
+                {[
+                  { categoria: 'Cuotas de Mantenimiento', monto: 3750, porcentaje: 69.4, color: 'blue' },
+                  { categoria: 'Servicios Públicos', monto: 850, porcentaje: 15.7, color: 'green' },
+                  { categoria: 'Reservas de Áreas', monto: 350, porcentaje: 6.5, color: 'purple' },
+                  { categoria: 'Estacionamiento', monto: 275, porcentaje: 5.1, color: 'amber' },
+                  { categoria: 'Multas', monto: 150, porcentaje: 2.8, color: 'red' },
+                ].map((item, idx) => (
+                  <div key={idx} className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium text-slate-700">{item.categoria}</span>
+                      <span className="text-sm font-bold text-slate-900">{item.porcentaje}%</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 h-6 bg-slate-100 rounded-lg overflow-hidden">
+                        <div 
+                          className={`h-full bg-gradient-to-r from-${item.color}-400 to-${item.color}-600 flex items-center justify-end px-2`}
+                          style={{ width: `${item.porcentaje}%` }}
+                        >
+                          {item.porcentaje > 10 && (
+                            <span className="text-xs font-bold text-white">RD$ {item.monto}K</span>
+                          )}
+                        </div>
+                      </div>
+                      {item.porcentaje <= 10 && (
+                        <span className="text-xs font-semibold text-slate-600 w-20 text-right">RD$ {item.monto}K</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Gráfico de Tasa de Morosidad */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-600" />
+                Evolución de Morosidad
+              </h3>
+              <div className="space-y-4">
+                {[
+                  { mes: 'Ene', tasa: 8.5, unidades: 17 },
+                  { mes: 'Feb', tasa: 8.2, unidades: 16 },
+                  { mes: 'Mar', tasa: 7.8, unidades: 15 },
+                  { mes: 'Abr', tasa: 7.5, unidades: 15 },
+                  { mes: 'May', tasa: 7.0, unidades: 14 },
+                  { mes: 'Jun', tasa: 6.8, unidades: 13 },
+                  { mes: 'Jul', tasa: 6.5, unidades: 13 },
+                  { mes: 'Ago', tasa: 6.4, unidades: 12 },
+                  { mes: 'Sep', tasa: 6.3, unidades: 12 },
+                  { mes: 'Oct', tasa: 6.2, unidades: 12 },
+                ].map((data, idx) => (
+                  <div key={idx} className="flex items-center gap-3">
+                    <span className="text-sm font-medium text-slate-700 w-12">{data.mes}</span>
+                    <div className="flex-1 h-8 bg-amber-100 rounded-lg overflow-hidden relative">
+                      <div 
+                        className="h-full bg-gradient-to-r from-amber-400 to-amber-600 transition-all duration-500"
+                        style={{ width: `${(data.tasa / 10) * 100}%` }}
+                      ></div>
+                      <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">
+                        {data.tasa}% ({data.unidades})
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-200">
+                <p className="text-sm text-green-700 font-medium">📉 Reducción del 27% en morosidad este año</p>
+              </div>
+            </div>
+
+            {/* Gráfico de Distribución de Egresos */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <TrendingDown className="w-5 h-5 text-red-600" />
+                Distribución de Egresos 2024
+              </h3>
+              <div className="space-y-3">
+                {[
+                  { categoria: 'Nómina y Personal', monto: 1400, porcentaje: 36.8, color: 'red' },
+                  { categoria: 'Mantenimiento', monto: 950, porcentaje: 25.0, color: 'orange' },
+                  { categoria: 'Servicios Públicos', monto: 720, porcentaje: 18.9, color: 'amber' },
+                  { categoria: 'Seguridad', monto: 450, porcentaje: 11.8, color: 'yellow' },
+                  { categoria: 'Administrativos', monto: 280, porcentaje: 7.4, color: 'slate' },
+                ].map((item, idx) => (
+                  <div key={idx} className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium text-slate-700">{item.categoria}</span>
+                      <span className="text-sm font-bold text-slate-900">{item.porcentaje}%</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 h-6 bg-slate-100 rounded-lg overflow-hidden">
+                        <div 
+                          className={`h-full bg-gradient-to-r from-${item.color}-400 to-${item.color}-600 flex items-center justify-end px-2`}
+                          style={{ width: `${item.porcentaje}%` }}
+                        >
+                          {item.porcentaje > 10 && (
+                            <span className="text-xs font-bold text-white">RD$ {item.monto}K</span>
+                          )}
+                        </div>
+                      </div>
+                      {item.porcentaje <= 10 && (
+                        <span className="text-xs font-semibold text-slate-600 w-20 text-right">RD$ {item.monto}K</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Tabla de Ingresos por Categoría */}
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div className="bg-gradient-to-r from-green-500 to-green-600 p-4">
+              <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <TrendingUp className="w-5 h-5" />
+                Ingresos por Categoría (2024)
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-slate-50">
+                  <tr>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-slate-700">Categoría</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Ene-Mar</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Abr-Jun</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Jul-Sep</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Oct</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Total</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">% del Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-slate-100 hover:bg-green-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Cuotas de Mantenimiento</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 1,125,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 1,125,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 1,125,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 375,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-green-700">RD$ 3,750,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">69.4%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-green-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Servicios Públicos</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 240,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 255,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 270,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 85,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-green-700">RD$ 850,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">15.7%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-green-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Reservas de Áreas Comunes</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 90,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 120,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 105,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 35,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-green-700">RD$ 350,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">6.5%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-green-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Multas y Penalidades</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 45,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 52,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 38,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 15,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-green-700">RD$ 150,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">2.8%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-green-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Estacionamiento de Visitas</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 75,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 82,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 88,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 30,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-green-700">RD$ 275,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">5.1%</td>
+                  </tr>
+                  <tr className="bg-green-50 font-bold">
+                    <td className="py-4 px-4 text-sm text-slate-900">TOTAL INGRESOS</td>
+                    <td className="py-4 px-4 text-sm text-right text-green-700">RD$ 1,575,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-green-700">RD$ 1,634,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-green-700">RD$ 1,626,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-green-700">RD$ 540,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-green-900 text-lg">RD$ 5,375,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-green-900">100%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Tabla de Egresos por Categoría */}
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div className="bg-gradient-to-r from-red-500 to-red-600 p-4">
+              <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <TrendingDown className="w-5 h-5" />
+                Egresos por Categoría (2024)
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-slate-50">
+                  <tr>
+                    <th className="text-left py-3 px-4 text-sm font-semibold text-slate-700">Categoría</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Ene-Mar</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Abr-Jun</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Jul-Sep</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Oct</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">Total</th>
+                    <th className="text-right py-3 px-4 text-sm font-semibold text-slate-700">% del Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-slate-100 hover:bg-red-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Nómina y Personal</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 420,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 420,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 420,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 140,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-red-700">RD$ 1,400,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">36.8%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-red-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Mantenimiento Preventivo</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 180,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 195,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 210,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 65,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-red-700">RD$ 650,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">17.1%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-red-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Servicios Públicos</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 225,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 240,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 255,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 80,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-red-700">RD$ 800,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">21.1%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-red-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Seguros y Legales</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 90,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 90,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 90,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 30,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-red-700">RD$ 300,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">7.9%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-red-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Limpieza y Jardinería</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 105,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 112,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 118,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 40,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-red-700">RD$ 375,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">9.9%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-red-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Reparaciones Correctivas</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 60,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 75,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 45,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 20,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-red-700">RD$ 200,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">5.3%</td>
+                  </tr>
+                  <tr className="border-b border-slate-100 hover:bg-red-50">
+                    <td className="py-3 px-4 text-sm font-medium text-slate-900">Administración y Tecnología</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 18,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 20,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 22,000</td>
+                    <td className="py-3 px-4 text-sm text-right text-slate-700">RD$ 15,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-bold text-red-700">RD$ 75,000</td>
+                    <td className="py-3 px-4 text-sm text-right font-semibold text-slate-900">2.0%</td>
+                  </tr>
+                  <tr className="bg-red-50 font-bold">
+                    <td className="py-4 px-4 text-sm text-slate-900">TOTAL EGRESOS</td>
+                    <td className="py-4 px-4 text-sm text-right text-red-700">RD$ 1,098,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-red-700">RD$ 1,152,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-red-700">RD$ 1,160,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-red-700">RD$ 390,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-red-900 text-lg">RD$ 3,800,000</td>
+                    <td className="py-4 px-4 text-sm text-right text-red-900">100%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Resumen Ejecutivo */}
+          <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-6 border border-blue-200">
+            <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-blue-600" />
+              Resumen Ejecutivo
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-white rounded-lg p-4">
+                <p className="text-sm text-slate-600 mb-1">Balance Neto 2024</p>
+                <p className="text-2xl font-bold text-blue-600">RD$ 1,575,000</p>
+                <p className="text-xs text-green-600 mt-1 flex items-center gap-1">
+                  <TrendingUp className="w-3 h-3" />
+                  +29.3% vs presupuesto
+                </p>
+              </div>
+              <div className="bg-white rounded-lg p-4">
+                <p className="text-sm text-slate-600 mb-1">Tasa de Recaudación</p>
+                <p className="text-2xl font-bold text-green-600">93.8%</p>
+                <p className="text-xs text-slate-600 mt-1">Promedio mensual</p>
+              </div>
+              <div className="bg-white rounded-lg p-4">
+                <p className="text-sm text-slate-600 mb-1">Reservas Acumuladas</p>
+                <p className="text-2xl font-bold text-purple-600">RD$ 2,850,000</p>
+                <p className="text-xs text-slate-600 mt-1">Fondo de emergencia</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Botones de Acción */}
+          <div className="flex gap-3 justify-end">
+            <button className="px-6 py-3 bg-slate-100 text-slate-700 rounded-xl font-semibold hover:bg-slate-200 transition-colors flex items-center gap-2">
+              <Download className="w-5 h-5" />
+              Exportar PDF
+            </button>
+            <button className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2">
+              <Mail className="w-5 h-5" />
+              Enviar por Email
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+
+  // Renderizar contenido según sección activa
+  const renderContent = () => {
+    switch(currentSection) {
+      case 'inicio': return <InicioSection />
+      case 'comunicacion': return <ComunicacionSection />
+      case 'finanzas': return <FinanzasSection />
+      case 'operaciones': return <OperacionesSection />
+      case 'gobernanza': return <GobernanzaSection />
+      case 'perfil': return <PerfilSection />
+      default: return <InicioSection />
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <Sidebar />
+      
+      <div className={`transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-20'}`}>
+        <Header />
+        
+        <main className="p-8">
+          {renderContent()}
+        </main>
+      </div>
+
+      {/* Botón Flotante del Asistente AI */}
+      <button
+        onClick={() => setShowAssistant(!showAssistant)}
+        className="fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-700 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all duration-300 z-40 group"
+      >
+        <Star className="w-8 h-8 text-white fill-white" />
+        <span className="absolute -top-1 -left-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold text-white">7</span>
+        <div className="absolute right-full mr-3 px-3 py-2 bg-slate-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+          Asistente NUVIA
+        </div>
+      </button>
+
+      {/* Dashboard de Reportes Financieros */}
+      {showFinancialReports && <FinancialReportsDashboard />}
+
+      {/* Chatbot Flotante del Asistente */}
+      {showAssistant && (
+        <div className="fixed bottom-24 right-6 w-96 bg-white rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-bottom-4">
+          {/* Header */}
+          <div className="bg-gradient-to-r from-purple-500 to-blue-600 p-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-xl">
+                🤖
+              </div>
+              <div>
+                <h3 className="font-bold text-white">Asistente NUVIA</h3>
+                <p className="text-xs text-purple-100">En línea</p>
+              </div>
+            </div>
+            <button 
+              onClick={() => setShowAssistant(false)}
+              className="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors"
+            >
+              <X className="w-5 h-5 text-white" />
+            </button>
+          </div>
+
+          {/* Chat Messages */}
+          <div className="h-96 overflow-y-auto p-4 space-y-3 bg-slate-50">
+            {chatMessages.map(msg => (
+              <div key={msg.id} className={`flex gap-2 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                {msg.sender === 'assistant' && (
+                  <div className="w-7 h-7 bg-gradient-to-br from-purple-400 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0 text-xs">
+                    🤖
+                  </div>
+                )}
+                <div className={`max-w-[75%] ${msg.sender === 'user' ? 'bg-blue-600 text-white rounded-2xl rounded-tr-sm' : 'bg-white text-slate-900 rounded-2xl rounded-tl-sm shadow-sm'} p-3`}>
+                  <p className="text-sm">{msg.text}</p>
+                  <span className={`text-xs mt-1 block ${msg.sender === 'user' ? 'text-blue-200' : 'text-slate-400'}`}>{msg.time}</span>
+                </div>
+                {msg.sender === 'user' && (
+                  <div className="w-7 h-7 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0 text-xs">
+                    👤
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Quick Suggestions */}
+          <div className="p-3 bg-white border-t border-slate-200">
+            <div className="grid grid-cols-2 gap-2 mb-3">
+              {quickSuggestions.slice(0, 4).map(suggestion => (
+                <button 
+                  key={suggestion.id}
+                  onClick={() => setChatInput(suggestion.text)}
+                  className="p-2 bg-slate-50 rounded-lg border border-slate-200 hover:bg-purple-50 hover:border-purple-300 transition-all text-left text-xs"
+                >
+                  <span className="mr-1">{suggestion.icon}</span>
+                  <span className="text-slate-700">{suggestion.text}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Input */}
+          <div className="p-3 bg-white border-t border-slate-200">
+            <div className="flex gap-2">
+              <input 
+                type="text" 
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                placeholder="Escribe tu pregunta..." 
+                className="flex-1 px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm" 
+              />
+              <button 
+                onClick={handleSendMessage}
+                className="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-600 rounded-lg flex items-center justify-center hover:shadow-lg transition-all"
+              >
+                <Send className="w-4 h-4 text-white" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Panel de Notificaciones */}
+      {showNotifications && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-end p-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-96 max-h-[80vh] overflow-hidden">
+            <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 className="font-bold text-slate-900">Notificaciones</h3>
+              <button onClick={() => setShowNotifications(false)} className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center hover:bg-slate-200">
+                <X className="w-5 h-5 text-slate-600" />
+              </button>
+            </div>
+            <div className="overflow-y-auto max-h-96 p-4 space-y-3">
+              {notifications.map(notif => (
+                <div key={notif.id} className={`p-4 rounded-xl border ${notif.read ? 'bg-slate-50 border-slate-200' : 'bg-blue-50 border-blue-200'}`}>
+                  <div className="flex items-start gap-3">
+                    <div className="flex-1">
+                      <p className="font-semibold text-slate-900">{notif.title}</p>
+                      <p className="text-sm text-slate-600 mt-1">{notif.message}</p>
+                      <span className="text-xs text-slate-400 mt-2 block">{notif.time}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default App
+
