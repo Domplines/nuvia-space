@@ -36,6 +36,15 @@ function App() {
     { id: 1, titulo: 'Ruido excesivo vecino 12A', tipo: 'Ruido', descripcion: 'Ruido nocturno recurrente', ubicacion: 'Torre A - Apt 12A', estado: 'En proceso', urgencia: 'Alta', fecha: '12 oct', asignado: 'Seguridad' },
     { id: 2, titulo: 'Fuga de agua en estacionamiento', tipo: 'Mantenimiento', descripcion: 'Fuga en nivel B2', ubicacion: 'Estacionamiento B2', estado: 'Abierta', urgencia: 'Alta', fecha: '14 oct', asignado: 'Mantenimiento' }
   ])
+  const [showCommunicationHistory, setShowCommunicationHistory] = useState(false)
+  const communicationHistory = [
+    { id: 1, tipo: 'Anuncio', titulo: 'Corte de agua programado', contenido: 'Se realizara mantenimiento en la cisterna principal el 25 de octubre de 8:00 AM a 12:00 PM', fecha: '18 oct 2024', autor: 'Administracion', leido: true },
+    { id: 2, tipo: 'Votacion', titulo: 'Renovacion de servicios de limpieza', contenido: 'Se abre votacion para renovar el contrato de limpieza por 2 anos mas', fecha: '17 oct 2024', autor: 'Junta Directiva', leido: true },
+    { id: 3, tipo: 'Noticia', titulo: 'Mejoras en areas comunes', contenido: 'Se completo la pintura de la fachada principal del edificio', fecha: '15 oct 2024', autor: 'Administracion', leido: true },
+    { id: 4, tipo: 'Anuncio', titulo: 'Aumento de cuota de mantenimiento', contenido: 'Debido a mejoras estructurales, la cuota aumentara un 5% a partir de noviembre', fecha: '10 oct 2024', autor: 'Junta Directiva', leido: true },
+    { id: 5, tipo: 'Noticia', titulo: 'Nuevo sistema de seguridad instalado', contenido: 'Se instalaron camaras de vigilancia de alta definicion en todas las areas comunes', fecha: '5 oct 2024', autor: 'Administracion', leido: true },
+    { id: 6, tipo: 'Votacion', titulo: 'Aprobacion de presupuesto anual', contenido: 'Se somete a votacion el presupuesto de operaciones para el proximo ano', fecha: '1 oct 2024', autor: 'Junta Directiva', leido: true }
+  ]
 
   const user = {
     name: "Iván Rodríguez",
@@ -832,7 +841,7 @@ function App() {
           <h3 className="text-lg font-bold text-slate-900">Registro Histórico</h3>
         </div>
         <p className="text-slate-600 mb-4">Accede al historial completo de decisiones, actas y documentos oficiales del condominio.</p>
-        <button className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors">
+        <button onClick={() => setShowCommunicationHistory(true)} className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors">
           Ver Historial Completo
         </button>
       </div>
@@ -2113,6 +2122,58 @@ Consérvelo para sus registros.
             <div className="border-t border-slate-200 p-3 sm:p-4 flex gap-2 flex-shrink-0">
               <button onClick={() => setShowNewIncident(false)} className="flex-1 px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200 transition-colors">Cancelar</button>
               <button onClick={() => { if (newIncident.tipo && newIncident.ubicacion && newIncident.descripcion) { setIncidents([...incidents, { id: incidents.length + 1, titulo: `${newIncident.tipo} en ${newIncident.ubicacion}`, ...newIncident, estado: 'Abierta', fecha: new Date().toLocaleDateString('es-ES', {day: 'numeric', month: 'short'}), asignado: 'Pendiente' }]); setNewIncident({ tipo: '', descripcion: '', ubicacion: '', urgencia: 'Media', fotos: [] }); setShowNewIncident(false); } }} className="flex-1 px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg text-sm font-semibold hover:shadow-lg transition-all">Reportar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Historial de Comunicaciones */}
+      {showCommunicationHistory && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4">
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-3xl h-[90vh] flex flex-col">
+            {/* Header */}
+            <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-3 sm:p-4 rounded-t-xl sm:rounded-t-2xl text-white flex items-center justify-between flex-shrink-0">
+              <div>
+                <h2 className="text-base sm:text-xl font-bold">Historial de Comunicaciones</h2>
+                <p className="text-blue-100 text-xs hidden sm:block">Todas las notificaciones, anuncios y decisiones del condominio</p>
+              </div>
+              <button onClick={() => setShowCommunicationHistory(false)} className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors">
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Contenido */}
+            <div className="p-3 sm:p-4 overflow-y-auto flex-1 space-y-2">
+              {communicationHistory.map(item => (
+                <div key={item.id} className={`p-3 sm:p-4 rounded-lg border transition-all cursor-pointer hover:shadow-md ${
+                  item.tipo === 'Anuncio' ? 'bg-orange-50 border-orange-200' :
+                  item.tipo === 'Votacion' ? 'bg-purple-50 border-purple-200' :
+                  'bg-blue-50 border-blue-200'
+                }`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${
+                          item.tipo === 'Anuncio' ? 'bg-orange-200 text-orange-800' :
+                          item.tipo === 'Votacion' ? 'bg-purple-200 text-purple-800' :
+                          'bg-blue-200 text-blue-800'
+                        }`}>
+                          {item.tipo}
+                        </span>
+                        <span className="text-xs text-slate-500">{item.fecha}</span>
+                      </div>
+                      <h4 className="font-bold text-slate-900 text-sm sm:text-base">{item.titulo}</h4>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1">{item.contenido}</p>
+                      <p className="text-xs text-slate-500 mt-2">Por: {item.autor}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Footer */}
+            <div className="border-t border-slate-200 p-3 sm:p-4 flex-shrink-0">
+              <button onClick={() => setShowCommunicationHistory(false)} className="w-full px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200 transition-colors">Cerrar</button>
             </div>
           </div>
         </div>
