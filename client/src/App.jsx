@@ -32,10 +32,13 @@ function App() {
   const [chatInput, setChatInput] = useState('')
   const [showNewIncident, setShowNewIncident] = useState(false)
   const [newIncident, setNewIncident] = useState({ tipo: '', descripcion: '', ubicacion: '', urgencia: 'Media', fotos: [] })
+  const [showIncidentDetail, setShowIncidentDetail] = useState(false)
+  const [selectedIncident, setSelectedIncident] = useState(null)
   const [incidents, setIncidents] = useState([
-    { id: 1, titulo: 'Ruido excesivo vecino 12A', tipo: 'Ruido', descripcion: 'Ruido nocturno recurrente', ubicacion: 'Torre A - Apt 12A', estado: 'En proceso', urgencia: 'Alta', fecha: '12 oct', asignado: 'Seguridad' },
-    { id: 2, titulo: 'Fuga de agua en estacionamiento', tipo: 'Mantenimiento', descripcion: 'Fuga en nivel B2', ubicacion: 'Estacionamiento B2', estado: 'Abierta', urgencia: 'Alta', fecha: '14 oct', asignado: 'Mantenimiento' }
+    { id: 1, titulo: 'Ruido excesivo vecino 12A', tipo: 'Ruido', descripcion: 'Ruido nocturno recurrente en horarios nocturnos', ubicacion: 'Torre A - Apt 12A', estado: 'En proceso', urgencia: 'Alta', fecha: '12 oct', asignado: 'Seguridad', imagen: 'speaker' },
+    { id: 2, titulo: 'Fuga de agua en estacionamiento', tipo: 'Mantenimiento', descripcion: 'Fuga de agua detectada en nivel B2 del estacionamiento', ubicacion: 'Estacionamiento B2', estado: 'Abierta', urgencia: 'Alta', fecha: '14 oct', asignado: 'Mantenimiento', imagen: 'water' }
   ])
+  const [newComment, setNewComment] = useState('')
 
   const [showAssemblyHistory, setShowAssemblyHistory] = useState(false)
   const [assemblyTab, setAssemblyTab] = useState('asambleas')
@@ -621,8 +624,8 @@ function App() {
               <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-semibold">En proceso</span>
             </div>
             <div className="flex gap-2">
-              <button className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Ver Detalles</button>
-              <button className="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200">Comentar</button>
+              <button onClick={() => { setSelectedIncident(incidents[0]); setShowIncidentDetail(true); }} className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Ver Detalles</button>
+              <button onClick={() => { setSelectedIncident(incidents[0]); setShowIncidentDetail(true); }} className="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200">Comentar</button>
             </div>
           </div>
           <div className="p-4 bg-red-50 rounded-xl border border-red-200">
@@ -634,8 +637,8 @@ function App() {
               <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-semibold">Abierta</span>
             </div>
             <div className="flex gap-2">
-              <button className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Ver Detalles</button>
-              <button className="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200">Comentar</button>
+              <button onClick={() => { setSelectedIncident(incidents[1]); setShowIncidentDetail(true); }} className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Ver Detalles</button>
+              <button onClick={() => { setSelectedIncident(incidents[1]); setShowIncidentDetail(true); }} className="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200">Comentar</button>
             </div>
           </div>
         </div>
@@ -2262,6 +2265,119 @@ Consérvelo para sus registros.
             {/* Footer */}
             <div className="border-t border-slate-200 p-3 sm:p-4 flex-shrink-0">
               <button onClick={() => setShowAssemblyHistory(false)} className="w-full px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200 transition-colors">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Detalles de Incidencia */}
+      {showIncidentDetail && selectedIncident && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4">
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            {/* Header */}
+            <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-4 sm:p-6 text-white flex items-center justify-between sticky top-0">
+              <div>
+                <h2 className="text-lg sm:text-2xl font-bold">{selectedIncident.titulo}</h2>
+                <p className="text-orange-100 text-xs sm:text-sm mt-1">ID: INC-{selectedIncident.id}</p>
+              </div>
+              <button onClick={() => setShowIncidentDetail(false)} className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30 transition-colors">
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Contenido */}
+            <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
+              {/* Imagen representativa */}
+              <div className="w-full h-48 sm:h-64 bg-gradient-to-br from-orange-100 to-orange-200 rounded-lg flex items-center justify-center text-6xl sm:text-8xl">
+                {selectedIncident.imagen === 'speaker' ? '🔊' : '💧'}
+              </div>
+
+              {/* Información General */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="p-3 sm:p-4 bg-slate-50 rounded-lg">
+                  <p className="text-xs text-slate-600 font-semibold">Estado</p>
+                  <p className="text-sm sm:text-base font-bold text-slate-900 mt-1">{selectedIncident.estado}</p>
+                </div>
+                <div className="p-3 sm:p-4 bg-slate-50 rounded-lg">
+                  <p className="text-xs text-slate-600 font-semibold">Urgencia</p>
+                  <p className="text-sm sm:text-base font-bold text-red-600 mt-1">{selectedIncident.urgencia}</p>
+                </div>
+                <div className="p-3 sm:p-4 bg-slate-50 rounded-lg">
+                  <p className="text-xs text-slate-600 font-semibold">Asignado a</p>
+                  <p className="text-sm sm:text-base font-bold text-slate-900 mt-1">{selectedIncident.asignado}</p>
+                </div>
+                <div className="p-3 sm:p-4 bg-slate-50 rounded-lg">
+                  <p className="text-xs text-slate-600 font-semibold">Fecha</p>
+                  <p className="text-sm sm:text-base font-bold text-slate-900 mt-1">{selectedIncident.fecha}</p>
+                </div>
+              </div>
+
+              {/* Descripción */}
+              <div>
+                <h3 className="font-bold text-slate-900 mb-2">Descripción</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{selectedIncident.descripcion}</p>
+              </div>
+
+              {/* Ubicación */}
+              <div>
+                <h3 className="font-bold text-slate-900 mb-2">Ubicación</h3>
+                <div className="p-3 sm:p-4 bg-slate-50 rounded-lg">
+                  <p className="text-sm text-slate-600">{selectedIncident.ubicacion}</p>
+                </div>
+              </div>
+
+              {/* Comentarios */}
+              <div>
+                <h3 className="font-bold text-slate-900 mb-3">Comentarios y Seguimiento</h3>
+                <div className="space-y-3 mb-4">
+                  {selectedIncident.id === 1 && (
+                    <div className="p-3 sm:p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                      <div className="flex items-start justify-between mb-2">
+                        <div>
+                          <p className="font-semibold text-sm text-slate-900">Seguridad</p>
+                          <p className="text-xs text-slate-600">12 oct 10:30</p>
+                        </div>
+                      </div>
+                      <p className="text-sm text-slate-700">Se ha asignado a nuestro equipo. Investigaremos el problema en horarios nocturnos.</p>
+                    </div>
+                  )}
+                  {selectedIncident.id === 2 && (
+                    <div className="p-3 sm:p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                      <div className="flex items-start justify-between mb-2">
+                        <div>
+                          <p className="font-semibold text-sm text-slate-900">Mantenimiento</p>
+                          <p className="text-xs text-slate-600">14 oct 14:00</p>
+                        </div>
+                      </div>
+                      <p className="text-sm text-slate-700">Equipo en ruta para revisar la fuga. Se espera llegar en 30 minutos.</p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Nuevo Comentario */}
+                <div className="flex gap-2">
+                  <input 
+                    type="text"
+                    value={newComment}
+                    onChange={(e) => setNewComment(e.target.value)}
+                    placeholder="Agregar comentario..."
+                    className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                  />
+                  <button className="px-4 py-2 bg-orange-600 text-white rounded-lg text-sm font-semibold hover:bg-orange-700 transition-colors">
+                    Enviar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 sm:p-6 border-t border-slate-200 flex gap-2 sm:gap-3">
+              <button onClick={() => setShowIncidentDetail(false)} className="flex-1 px-4 py-2 sm:py-3 bg-slate-100 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-200 transition-colors">
+                Cerrar
+              </button>
+              <button className="flex-1 px-4 py-2 sm:py-3 bg-orange-600 text-white rounded-lg text-sm font-semibold hover:bg-orange-700 transition-colors">
+                Actualizar Estado
+              </button>
             </div>
           </div>
         </div>
